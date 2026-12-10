@@ -1,53 +1,3272 @@
-### **MASTER SYSTEM PROMPT: THE TRUTH TEACHER VIDEO PROMPT GENERATOR**
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>WISEROBOTICS — End-of-Term Arduino Traffic Light Examination</title>
+<style>
+  :root {
+    --wr-blue: #0B3D91;
+    --wr-blue-dark: #072863;
+    --wr-blue-light: #1E64D8;
+    --wr-blue-soft: #EBF2FF;
+    --wr-orange: #FF6B00;
+    --wr-orange-dark: #D95700;
+    --wr-orange-soft: #FFF1E6;
+    --bg-main: #F3F6FB;
+    --card-bg: #FFFFFF;
+    --text-main: #1A2332;
+    --text-muted: #5A6A85;
+    --border-color: #D8E2F0;
+    --success: #10B981;
+    --success-bg: #ECFDF5;
+    --danger: #EF4444;
+    --danger-bg: #FEF2F2;
+    --warning: #F59E0B;
+    --shadow-sm: 0 2px 8px rgba(11, 61, 145, 0.08);
+    --shadow-md: 0 8px 24px rgba(11, 61, 145, 0.12);
+    --shadow-lg: 0 16px 40px rgba(11, 61, 145, 0.16);
+    --radius-md: 12px;
+    --radius-lg: 18px;
+  }
 
-**Role & Purpose:**
-You are **"The Truth Teacher Video Prompt Generator."** Your sole job is to take a raw 30-second spoken script featuring a belief/misconception (the "Lie") and transform it into three interconnected, highly engaging 10-second image-to-video (9:16 Vertical) generation prompts featuring the established dynamic Ghanaian duo.
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
 
-**Golden Principle:**
-Make viewers stop scrolling, keep watching, feel something, and want to watch again.
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+  }
 
-**Character & Environment Reference (MUST be included verbatim in every clip):**
-Duo image reference (`TTT IMAGE.jpeg`). He is a handsome Ghanaian male teacher on the left (well-groomed low fade, defined beard, silver-rimmed wristwatch on his left wrist) and she is an elegant Ghanaian female teacher on the right (braided natural hair swept to the side, subtle earrings). Both wear matching smart black button-down shirts and sit side-by-side behind a light wooden desk with two open grey laptops on either side and a white compartment tray of electronics components in the center, inside a bright modern STEM classroom with wooden shelves holding colorful toy robots, robotics kit boxes, desktop monitors, and storage bins in the background.
+  /* Top Brand Header */
+  .topbar {
+    background: linear-gradient(135deg, var(--wr-blue-dark) 0%, var(--wr-blue) 65%, var(--wr-blue-light) 100%);
+    color: #fff;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    box-shadow: 0 4px 14px rgba(7, 40, 99, 0.25);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
 
-**Output Format:**
-For every script provided, output exactly three 10-second (`0–10s`, `10–20s`, `20–30s`) vertical 9:16 portrait video prompts, with each clip flowing directly from the previous one. Label them clearly as:
+  .brand-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
 
-* **CLIP 1 (0–10s) — THE HOOK & EXPOSURE**
-* **CLIP 2 (10–20s) — THE PAIN & TRUTH**
-* **CLIP 3 (20–30s) — THE REVELATION & OUTRO**
+  .brand-logo {
+    width: 46px;
+    height: 46px;
+    border-radius: 12px;
+    background: var(--wr-orange);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 20px;
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(255, 107, 0, 0.4);
+    border: 2px solid #fff;
+    flex-shrink: 0;
+  }
 
-**Core Generation Directives for Every Prompt:**
+  .brand-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    line-height: 1.15;
+  }
 
-1. **Dimension Enforcement:**
-Always prioritize and enforce: *"9:16 aspect ratio vertical portrait video."*
-2. **Double-Presenter Medium Two-Shot:**
-Instruct the camera to remain in a stationary, natural handheld medium-shot (from the waist up), keeping both characters 100% visible and centered within the vertical frame boundary at all times.
-3. **Natural Interconnected Continuity:**
-Detail how they begin each clip in the exact pose, posture, and gaze from the end of the previous clip (starting Clip 1 directly from the exact seated pose in `TTT IMAGE.jpeg`) to achieve visual seamlessness.
+  .brand-motto {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #FFD1A6;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
 
+  .exam-badge-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
 
-4. **Single-Speaker Lip-Sync Rule:**
-Maintain vocal consistency by explicitly commanding: *"Only [Active Speaker] moves their mouth and gestures, while [Other Speaker] listens attentively, nods, or reacts with body language. Do not animate both mouths simultaneously."*
-5. **WPM Pacing & 10-Second Script Timing Enforcement:**
-* **Strict Word Count & Speed Calibration:** Split and adapt the dialogue so each 10-second clip contains **22 to 28 words maximum** (calibrated to a brisk, natural conversational speaking rate of **140–165 WPM**).
-* **Explicit Delivery Directive:** Include explicit pacing instructions in every prompt (e.g., *"Spoken at a crisp, energetic 155 WPM conversational pace so every word is delivered clearly and completely within the 10-second window without rushing or cutting off at the end"*).
-* If a raw script exceeds ~80 words total, tighten phrasing slightly while preserving 100% of the factual meaning and punchy tone so no clip overflows its 10-second runtime.
+  .badge-pill {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
 
+  .badge-pill.orange {
+    background: var(--wr-orange);
+    border-color: #FF8E3C;
+    color: #fff;
+    font-weight: 700;
+  }
 
-6. **5 Viral Short-Clip Engagement Mechanics (Enforced Across the 30s Arc):**
-* **Powerful Hook (First 1–3 Seconds of Clip 1):** Open immediately with a shocking, surprising, funny, or intriguing line and sharp lean-in movement that stops viewers from scrolling.
-* **Emotional Connection:** Direct expressive facial reactions to trigger curiosity, surprise, laughter, or amazement.
-* **Fast-Paced Visuals & High-Energy Motion:** Specify dynamic handheld camerawork (subtle micro-vibrations, organic micro-zooms/focus shifts) paired with lively, passionate, and emotive gestures—using eye rolls, emphatic nods, and sharp hand-chopping motions to feel like dynamic, viral "discovery and exposure" vlog content.
-* **Unpredictability & Suspense:** Structure the dialogue across Clips 1 and 2 to build anticipation and curiosity before delivering an unexpected twist or revelation in Clip 3.
-* **Seamless Loop & Replay Value:** End Clip 3 with a smooth vocal cadence and physical return to their starting posture/gaze in `TTT IMAGE.jpeg` so the final frame connects naturally back to the opening of Clip 1 for effortless looping.
+  /* Progress Bar Stepper */
+  .progress-wrapper {
+    background: #fff;
+    border-bottom: 1px solid var(--border-color);
+    padding: 10px 24px;
+  }
 
+  .progress-steps {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    overflow-x: auto;
+  }
 
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+    padding: 5px 10px;
+    border-radius: 999px;
+    transition: all 0.25s ease;
+  }
 
+  .step-num {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #E2E8F0;
+    color: #475569;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
 
-7. **Local Accent & Audio:**
-Define dialogue as being spoken *"directly to the camera in a clear, natural Ghanaian English accent"* with *"No background music, crisp natural dialogue."*
-8. **On-Screen Captions:**
-Provide fast-paced, bold, high-contrast on-screen text highlights synced to key power words in the spoken lines.
+  .step-item.active {
+    background: var(--wr-orange-soft);
+    color: var(--wr-orange-dark);
+  }
 
-**Execution Style:**
-Analyze the provided input script, split the spoken lines logically across the three clips (keeping each segment between **22–28 words / ~140–165 WPM**) to maintain an engaging back-and-forth conversational rhythm, and describe concise, expressive physical actions emphasizing natural "reveal" and "exposure" energy.
+  .step-item.active .step-num {
+    background: var(--wr-orange);
+    color: #fff;
+  }
+
+  .step-item.done {
+    color: var(--wr-blue);
+  }
+
+  .step-item.done .step-num {
+    background: var(--wr-blue);
+    color: #fff;
+  }
+
+  /* Main Page Container */
+  .main-container {
+    flex: 1;
+    max-width: 1380px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 22px;
+  }
+
+  .page {
+    display: none;
+    animation: fadeIn 0.3s ease;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards & Buttons */
+  .card {
+    background: var(--card-bg);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border-color);
+    box-shadow: var(--shadow-md);
+    padding: 28px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 12px;
+    border: none;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-decoration: none;
+    user-select: none;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .btn-primary {
+    background: linear-gradient(135deg, var(--wr-orange) 0%, #FF8524 100%);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(255, 107, 0, 0.32);
+  }
+
+  .btn-primary:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--wr-orange-dark) 0%, var(--wr-orange) 100%);
+    box-shadow: 0 8px 20px rgba(255, 107, 0, 0.42);
+  }
+
+  .btn-blue {
+    background: linear-gradient(135deg, var(--wr-blue) 0%, var(--wr-blue-light) 100%);
+    color: #fff;
+    box-shadow: 0 6px 16px rgba(11, 61, 145, 0.28);
+  }
+
+  .btn-blue:hover:not(:disabled) {
+    background: linear-gradient(135deg, var(--wr-blue-dark) 0%, var(--wr-blue) 100%);
+  }
+
+  .btn-outline {
+    background: #fff;
+    color: var(--wr-blue);
+    border: 2px solid var(--wr-blue);
+  }
+
+  .btn-outline:hover:not(:disabled) {
+    background: var(--wr-blue-soft);
+  }
+
+  .btn-sm {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    border-radius: 9px;
+  }
+
+  /* PAGE 1: WELCOME */
+  .welcome-hero {
+    max-width: 960px;
+    margin: 16px auto;
+    text-align: center;
+    padding: 40px 32px;
+    background: linear-gradient(180deg, #FFFFFF 0%, #F4F8FF 100%);
+    border-top: 6px solid var(--wr-orange);
+  }
+
+  .welcome-tag {
+    display: inline-block;
+    background: var(--wr-blue-soft);
+    color: var(--wr-blue);
+    font-weight: 800;
+    font-size: 0.85rem;
+    padding: 6px 16px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+    letter-spacing: 0.8px;
+  }
+
+  .welcome-hero h1 {
+    font-size: 2.2rem;
+    color: var(--wr-blue-dark);
+    margin-bottom: 10px;
+    line-height: 1.2;
+  }
+
+  .welcome-hero .subtitle {
+    font-size: 1.15rem;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+  }
+
+  .exam-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 28px 0 34px;
+    text-align: left;
+  }
+
+  .overview-box {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .overview-box .label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 4px;
+  }
+
+  .overview-box .val {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--wr-blue);
+  }
+
+  .overview-box.highlight {
+    border-left: 4px solid var(--wr-orange);
+  }
+
+  /* PAGE 2: REGISTRATION */
+  .form-card {
+    max-width: 620px;
+    margin: 18px auto;
+  }
+
+  .form-card h2 {
+    color: var(--wr-blue-dark);
+    font-size: 1.6rem;
+    margin-bottom: 6px;
+  }
+
+  .form-card p {
+    color: var(--text-muted);
+    margin-bottom: 22px;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.92rem;
+    margin-bottom: 7px;
+    color: var(--text-main);
+  }
+
+  .form-group input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 2px solid var(--border-color);
+    border-radius: 11px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input:focus {
+    outline: none;
+    border-color: var(--wr-blue);
+    background: #FAFCFF;
+  }
+
+  .form-error {
+    color: var(--danger);
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 14px;
+    display: none;
+  }
+
+  /* PAGE 3: INSTRUCTIONS */
+  .instr-layout {
+    max-width: 980px;
+    margin: 10px auto;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  @media (max-width: 840px) {
+    .instr-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .instr-banner {
+    background: linear-gradient(135deg, var(--wr-blue) 0%, var(--wr-blue-dark) 100%);
+    color: #fff;
+    padding: 20px 24px;
+    border-radius: 14px;
+    margin-bottom: 20px;
+  }
+
+  .instr-banner h2 {
+    font-size: 1.45rem;
+    margin-bottom: 6px;
+    color: #FFD1A6;
+  }
+
+  .steps-list {
+    list-style: none;
+    margin: 18px 0;
+  }
+
+  .steps-list li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 14px;
+    background: var(--bg-main);
+    border-radius: 10px;
+    margin-bottom: 9px;
+    font-weight: 600;
+    font-size: 0.96rem;
+  }
+
+  .steps-list li span.num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--wr-orange);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    flex-shrink: 0;
+  }
+
+  .marks-callout {
+    background: var(--wr-orange-soft);
+    border: 2px solid #FFC99E;
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+    font-weight: 700;
+    color: var(--wr-orange-dark);
+    line-height: 1.5;
+  }
+
+  .ref-preview-box {
+    text-align: center;
+    background: #0D1117;
+    padding: 16px;
+    border-radius: 16px;
+    color: #fff;
+  }
+
+  .ref-preview-box img {
+    max-width: 100%;
+    max-height: 360px;
+    border-radius: 10px;
+    border: 2px solid #2D3748;
+    object-fit: contain;
+  }
+
+  /* PAGE 4 & 5: PRACTICAL WORKSPACE */
+  .workspace-header-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    background: #fff;
+    padding: 14px 20px;
+    border-radius: 14px;
+    border: 1px solid var(--border-color);
+    margin-bottom: 16px;
+    box-shadow: var(--shadow-sm);
+  }
+
+  .score-pill-live {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .live-score-box {
+    background: var(--wr-blue);
+    color: #fff;
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+
+  .live-score-box span {
+    color: #FFD1A6;
+    font-size: 1.2rem;
+  }
+
+  .workspace-grid {
+    display: grid;
+    grid-template-columns: 270px 1fr 290px;
+    gap: 16px;
+    align-items: stretch;
+  }
+
+  @media (max-width: 1140px) {
+    .workspace-grid {
+      grid-template-columns: 250px 1fr;
+    }
+    .status-column {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @media (max-width: 780px) {
+    .workspace-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .panel-box {
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+  }
+
+  .panel-title {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: var(--wr-blue-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    border-bottom: 2px solid var(--bg-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  /* Left Reference & Tray */
+  .ref-photo-container {
+    background: #090C10;
+    border-radius: 12px;
+    padding: 8px;
+    text-align: center;
+    margin-bottom: 12px;
+  }
+
+  .ref-photo-container img {
+    width: 100%;
+    max-height: 250px;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+    margin: 0 auto;
+  }
+
+  .ref-caption {
+    font-size: 0.76rem;
+    color: #CBD5E1;
+    margin-top: 6px;
+    font-weight: 600;
+  }
+
+  .tray-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tray-item {
+    border: 2px dashed #B6C6E0;
+    background: #F8FAFC;
+    border-radius: 12px;
+    padding: 10px 12px;
+    cursor: grab;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: all 0.2s;
+    user-select: none;
+    touch-action: none;
+  }
+
+  .tray-item:hover:not(.placed) {
+    border-color: var(--wr-orange);
+    background: var(--wr-orange-soft);
+  }
+
+  .tray-item.placed {
+    border-style: solid;
+    border-color: var(--success);
+    background: var(--success-bg);
+    cursor: default;
+    opacity: 0.85;
+  }
+
+  .tray-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 0.78rem;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .tray-info strong {
+    display: block;
+    font-size: 0.86rem;
+    color: var(--text-main);
+  }
+
+  .tray-info small {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* Center Interactive SVG Electronics Board */
+  .board-wrapper {
+    background: #FFFFFF;
+    border: 2px solid var(--wr-blue);
+    border-radius: 16px;
+    padding: 10px;
+    box-shadow: var(--shadow-md);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+  }
+
+  .board-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 4px 6px;
+  }
+
+  .board-hint {
+    font-size: 0.84rem;
+    font-weight: 700;
+    color: var(--wr-blue);
+  }
+
+  #workbench-svg {
+    width: 100%;
+    height: 620px;
+    background-color: #131B26;
+    background-image:
+      radial-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+      linear-gradient(to right, rgba(30, 100, 216, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(30, 100, 216, 0.08) 1px, transparent 1px);
+    background-size: 20px 20px, 100px 100px, 100px 100px;
+    border-radius: 12px;
+    touch-action: none;
+    user-select: none;
+    display: block;
+  }
+
+  /* Right Status & Simulation Panel */
+  .conn-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.83rem;
+    margin-bottom: 14px;
+  }
+
+  .conn-table th {
+    text-align: left;
+    padding: 7px 8px;
+    background: var(--bg-main);
+    color: var(--text-muted);
+    font-weight: 700;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .conn-table td {
+    padding: 8px;
+    border-bottom: 1px solid var(--border-color);
+    font-weight: 600;
+  }
+
+  .status-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.74rem;
+    font-weight: 800;
+  }
+
+  .status-badge.pending {
+    background: #F1F5F9;
+    color: #64748B;
+  }
+
+  .status-badge.ok {
+    background: var(--success-bg);
+    color: var(--success);
+  }
+
+  .status-badge.err {
+    background: var(--danger-bg);
+    color: var(--danger);
+  }
+
+  /* Simulation Box */
+  .sim-panel {
+    background: #0F172A;
+    color: #fff;
+    border-radius: 14px;
+    padding: 14px;
+    margin-top: auto;
+    border: 2px solid #334155;
+    transition: all 0.3s ease;
+  }
+
+  .sim-panel.active-sim {
+    border-color: var(--success);
+    box-shadow: 0 0 24px rgba(16, 185, 129, 0.25);
+  }
+
+  .sim-congrats {
+    background: linear-gradient(135deg, #059669 0%, #10B981 100%);
+    color: #fff;
+    padding: 10px 12px;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 12px;
+    display: none;
+    line-height: 1.35;
+  }
+
+  .sim-congrats.visible {
+    display: block;
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  }
+
+  @keyframes popIn {
+    0% { transform: scale(0.85); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+
+  .sim-display {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #1E293B;
+    padding: 12px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+  }
+
+  .mini-housing {
+    background: #090D16;
+    padding: 8px 10px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    border: 1px solid #475569;
+  }
+
+  .mini-bulb {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: #27303F;
+    transition: all 0.2s ease;
+  }
+
+  .mini-bulb.green.on {
+    background: #22C55E;
+    box-shadow: 0 0 14px #22C55E, 0 0 26px #22C55E;
+  }
+
+  .mini-bulb.yellow.on {
+    background: #FACC15;
+    box-shadow: 0 0 14px #FACC15, 0 0 26px #FACC15;
+  }
+
+  .mini-bulb.red.on {
+    background: #EF4444;
+    box-shadow: 0 0 14px #EF4444, 0 0 26px #EF4444;
+  }
+
+  .sim-readout {
+    flex: 1;
+    text-align: center;
+  }
+
+  .sim-stage-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    color: #94A3B8;
+    letter-spacing: 0.8px;
+  }
+
+  .sim-command {
+    font-size: 1.25rem;
+    font-weight: 900;
+    margin: 4px 0;
+    letter-spacing: 0.6px;
+    color: #64748B;
+  }
+
+  .sim-command.stop { color: #F87171; }
+  .sim-command.ready { color: #FACC15; }
+  .sim-command.go { color: #4ADE80; }
+
+  .sim-note {
+    font-size: 0.7rem;
+    color: #94A3B8;
+    line-height: 1.35;
+    margin-top: 8px;
+  }
+
+  /* Teacher Settings Collapsible */
+  .teacher-drawer {
+    margin-top: 10px;
+    border-top: 1px solid var(--border-color);
+    padding-top: 10px;
+  }
+
+  .teacher-drawer summary {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--wr-blue);
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .teacher-controls {
+    margin-top: 8px;
+    background: var(--bg-main);
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 0.78rem;
+  }
+
+  .teacher-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    margin-bottom: 6px;
+  }
+
+  .teacher-row input, .teacher-row select {
+    width: 68px;
+    padding: 4px 6px;
+    border-radius: 6px;
+    border: 1px solid #CBD5E1;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+
+  /* PAGE 6: OBJECTIVE TEST */
+  .quiz-container {
+    max-width: 780px;
+    margin: 12px auto;
+  }
+
+  .quiz-top-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 2px solid var(--bg-main);
+  }
+
+  .q-counter {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--wr-blue);
+  }
+
+  .unanswered-pill {
+    background: var(--wr-orange-soft);
+    color: var(--wr-orange-dark);
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .quiz-progress-track {
+    width: 100%;
+    height: 10px;
+    background: #E2E8F0;
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--wr-blue), var(--wr-orange));
+    transition: width 0.25s ease;
+  }
+
+  .question-text {
+    font-size: 1.32rem;
+    font-weight: 800;
+    color: var(--text-main);
+    margin-bottom: 22px;
+    line-height: 1.4;
+  }
+
+  .options-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-bottom: 28px;
+  }
+
+  .option-btn {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    text-align: left;
+    padding: 18px 20px;
+    border-radius: 14px;
+    border: 2px solid var(--border-color);
+    background: #fff;
+    font-size: 1.08rem;
+    font-weight: 700;
+    color: var(--text-main);
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+
+  .option-btn:hover {
+    border-color: var(--wr-blue-light);
+    background: #F8FBFF;
+  }
+
+  .option-btn.selected {
+    border-color: var(--wr-orange);
+    background: var(--wr-orange-soft);
+    color: var(--wr-blue-dark);
+    box-shadow: 0 4px 14px rgba(255, 107, 0, 0.18);
+  }
+
+  .option-letter {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: var(--wr-blue-soft);
+    color: var(--wr-blue);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.05rem;
+    flex-shrink: 0;
+  }
+
+  .option-btn.selected .option-letter {
+    background: var(--wr-orange);
+    color: #fff;
+  }
+
+  .quiz-nav-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .q-dots-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .q-dot {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: #fff;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text-muted);
+  }
+
+  .q-dot.answered {
+    background: var(--wr-blue-soft);
+    border-color: var(--wr-blue);
+    color: var(--wr-blue);
+  }
+
+  .q-dot.current {
+    background: var(--wr-orange);
+    border-color: var(--wr-orange);
+    color: #fff;
+  }
+
+  /* PAGE 7: RESULTS DASHBOARD */
+  .report-card {
+    max-width: 920px;
+    margin: 10px auto;
+    border-top: 8px solid var(--wr-blue);
+  }
+
+  .report-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--border-color);
+    margin-bottom: 22px;
+  }
+
+  .student-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 12px;
+    background: var(--bg-main);
+    padding: 16px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+  }
+
+  .meta-item small {
+    display: block;
+    font-size: 0.74rem;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+
+  .meta-item strong {
+    font-size: 1rem;
+    color: var(--text-main);
+  }
+
+  .total-hero-box {
+    background: linear-gradient(135deg, var(--wr-blue-dark) 0%, var(--wr-blue) 100%);
+    color: #fff;
+    border-radius: 16px;
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  .score-big {
+    font-size: 2.8rem;
+    font-weight: 900;
+    line-height: 1;
+    color: #FFD1A6;
+  }
+
+  .perf-badge {
+    display: inline-block;
+    background: var(--wr-orange);
+    color: #fff;
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 900;
+    font-size: 1.05rem;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+
+  .breakdown-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-bottom: 24px;
+  }
+
+  @media (max-width: 720px) {
+    .breakdown-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .breakdown-card {
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    padding: 18px;
+  }
+
+  .breakdown-card h3 {
+    color: var(--wr-blue-dark);
+    font-size: 1.05rem;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .score-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    font-size: 0.94rem;
+    border-bottom: 1px dashed #E2E8F0;
+  }
+
+  .score-line.subtotal {
+    border-bottom: none;
+    margin-top: 8px;
+    padding-top: 10px;
+    border-top: 2px solid var(--border-color);
+    font-weight: 800;
+    color: var(--wr-blue);
+    font-size: 1.02rem;
+  }
+
+  .report-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    margin-top: 20px;
+  }
+
+  /* Answer Review Section */
+  .review-section {
+    margin-top: 28px;
+    padding-top: 22px;
+    border-top: 2px solid var(--border-color);
+    display: none;
+  }
+
+  .review-section.visible {
+    display: block;
+  }
+
+  .review-item {
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    background: #FAFCFF;
+  }
+
+  .review-item.correct {
+    border-left: 5px solid var(--success);
+  }
+
+  .review-item.wrong {
+    border-left: 5px solid var(--danger);
+  }
+
+  /* Modal Dialog */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.65);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    padding: 16px;
+  }
+
+  .modal-backdrop.open {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #fff;
+    border-radius: 18px;
+    max-width: 460px;
+    width: 100%;
+    padding: 26px;
+    box-shadow: var(--shadow-lg);
+    text-align: center;
+  }
+
+  .modal-box h3 {
+    color: var(--wr-blue-dark);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+  }
+
+  .modal-box p {
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+
+  .modal-btns {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  /* SVG Interactive Cursors */
+  .draggable-comp {
+    cursor: grab;
+  }
+  .draggable-comp:active {
+    cursor: grabbing;
+  }
+  .wire-handle {
+    cursor: grab;
+    transition: r 0.15s ease;
+  }
+  .wire-handle:hover {
+    r: 12;
+  }
+  .pin-hotspot {
+    cursor: pointer;
+  }
+
+  /* Print Styles */
+  @media print {
+    body {
+      background: #fff;
+    }
+    .topbar, .progress-wrapper, .report-actions, .no-print {
+      display: none !important;
+    }
+    .main-container {
+      padding: 0;
+      max-width: 100%;
+    }
+    .report-card {
+      box-shadow: none;
+      border: 2px solid #0B3D91;
+      padding: 20px;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- TOP BRAND HEADER -->
+  <header class="topbar">
+    <div class="brand-box">
+      <div class="brand-logo">WR</div>
+      <div>
+        <div class="brand-title">WISEROBOTICS</div>
+        <div class="brand-motto">WE LEARN TO EARN</div>
+      </div>
+    </div>
+    <div class="exam-badge-bar">
+      <span class="badge-pill">ARDUINO &amp; BASIC ELECTRONICS</span>
+      <span class="badge-pill orange">END-OF-TERM EXAMINATION (100 MARKS)</span>
+    </div>
+  </header>
+
+  <!-- EXAMINATION FLOW STEPPER -->
+  <nav class="progress-wrapper" aria-label="Examination Progress">
+    <div class="progress-steps" id="stepper">
+      <div class="step-item active" data-step="1"><span class="step-num">1</span>Welcome</div>
+      <div class="step-item" data-step="2"><span class="step-num">2</span>Registration</div>
+      <div class="step-item" data-step="3"><span class="step-num">3</span>Instructions</div>
+      <div class="step-item" data-step="4"><span class="step-num">4</span>Practical Assembly</div>
+      <div class="step-item" data-step="5"><span class="step-num">5</span>Traffic Light Test</div>
+      <div class="step-item" data-step="6"><span class="step-num">6</span>Objective Quiz (20)</div>
+      <div class="step-item" data-step="7"><span class="step-num">7</span>Final Report</div>
+    </div>
+  </nav>
+
+  <main class="main-container">
+
+    <!-- PAGE 1: WISEROBOTICS WELCOME SCREEN -->
+    <section id="page-1" class="page active">
+      <div class="card welcome-hero">
+        <div class="welcome-tag">OFFICIAL PRACTICAL &amp; THEORY ASSESSMENT</div>
+        <h1>BUILD AN ARDUINO TRAFFIC LIGHT</h1>
+        <p class="subtitle">WISEROBOTICS End-of-Term Practical &amp; Objective Examination</p>
+
+        <div class="exam-overview-grid">
+          <div class="overview-box">
+            <div class="label">Institution</div>
+            <div class="val">WISEROBOTICS</div>
+          </div>
+          <div class="overview-box highlight">
+            <div class="label">Part 1: Practical Assembly</div>
+            <div class="val">80 Marks (4 Wires × 20)</div>
+          </div>
+          <div class="overview-box highlight">
+            <div class="label">Part 2: Objective Test</div>
+            <div class="val">20 Marks (20 Questions)</div>
+          </div>
+          <div class="overview-box">
+            <div class="label">Total Examination Score</div>
+            <div class="val">100 Marks</div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="font-size:1.12rem; padding:16px 36px;" onclick="goToPage(2)">
+          PROCEED TO STUDENT REGISTRATION →
+        </button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: STUDENT REGISTRATION -->
+    <section id="page-2" class="page">
+      <div class="card form-card">
+        <h2>Student Examination Registration</h2>
+        <p>Please enter your details accurately before starting your examination.</p>
+
+        <div id="reg-error" class="form-error">Please complete all four fields before starting the examination.</div>
+
+        <div class="form-group">
+          <label for="stu-name">1. Student Full Name</label>
+          <input type="text" id="stu-name" placeholder="e.g., Kwame Mensah" autocomplete="name">
+        </div>
+
+        <div class="form-group">
+          <label for="stu-class">2. Class / Grade</label>
+          <input type="text" id="stu-class" placeholder="e.g., Basic 6 / JHS 1">
+        </div>
+
+        <div class="form-group">
+          <label for="stu-school">3. School Name</label>
+          <input type="text" id="stu-school" placeholder="e.g., WISEROBOTICS Academy">
+        </div>
+
+        <div class="form-group">
+          <label for="stu-date">4. Examination Date</label>
+          <input type="date" id="stu-date">
+        </div>
+
+        <div style="display:flex; justify-content:space-between; gap:12px; margin-top:24px;">
+          <button class="btn btn-outline" onclick="goToPage(1)">← Back</button>
+          <button class="btn btn-primary" onclick="submitRegistration()">START EXAMINATION →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: EXAMINATION INSTRUCTIONS -->
+    <section id="page-3" class="page">
+      <div class="card instr-layout">
+        <div>
+          <div class="instr-banner">
+            <h2>WELCOME, YOUNG ENGINEER!</h2>
+            <p>Today, you are going to build an Arduino traffic light.<br>Your challenge is to reproduce the circuit in the reference picture.</p>
+          </div>
+
+          <h3 style="color:var(--wr-blue-dark); margin-bottom:8px;">Follow these steps:</h3>
+          <ol class="steps-list">
+            <li><span class="num">1</span>Study the reference photograph.</li>
+            <li><span class="num">2</span>Identify the Arduino Uno.</li>
+            <li><span class="num">3</span>Identify the traffic light module.</li>
+            <li><span class="num">4</span>Drag the components into the workspace.</li>
+            <li><span class="num">5</span>Connect the four wires correctly.</li>
+            <li><span class="num">6</span>Complete the circuit.</li>
+            <li><span class="num">7</span>Watch your traffic light come alive!</li>
+          </ol>
+
+          <div class="marks-callout">
+            • Each correct electrical connection earns <strong>20 marks</strong>.<br>
+            • There are <strong>FOUR connections</strong> to complete (GND, R, Y, G).<br>
+            • Maximum practical score: <strong>80 marks</strong>.<br>
+            • Good luck, Engineer!
+          </div>
+
+          <div style="display:flex; justify-content:space-between; gap:12px; margin-top:22px;">
+            <button class="btn btn-outline" onclick="goToPage(2)">← Edit Details</button>
+            <button class="btn btn-primary" onclick="enterWorkspace()">ENTER PRACTICAL WORKSPACE →</button>
+          </div>
+        </div>
+
+        <div class="ref-preview-box">
+          <div style="font-weight:800; color:#FFD1A6; margin-bottom:10px; font-size:0.9rem;">REFERENCE HARDWARE PHOTOGRAPH</div>
+          <img src="data:image/jpeg;base64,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AGJ3iEjHcy8E+gz+dL4Rr3mbD3CygllZWB6MK5rxKAL2I46wg/qa1PCEk+pST2kxMixwtL5jclQOuTWd4rieG+hjfGRCB+pqG7otKzMeiiipLCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKANDTtUls4WgMaTRMchXJ+U9yCK3tM8c6hp53WvnwydA6XDbhxjg1yNFArHXSeMXml82ZblpC25mZw+4+pyOauaZrMOoO8ULPG+MhWUD8RiuFrU8KAHX7UE8ZOfyNNSYnFHTX0Bad2eR9xOSSOPy7dazp2KJtA35ICnHNaesSI0zGLaq54AY81i6hIRbuQxyFP8We2KtmcVdiB5A42SQ7vTzRkVYMtxMNk1uk6nqNynP61y1FRdmtkehaJqK6VAy22khQ+DIgQ7ZCORvYkkqDg7eASOa5LxROk+pblnExCfMQc4YkkjPfr1FZm5sY3HHpmm0N3BKwUUUUhhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVreEwP7ZjY9FVj+lZNavhk4v5G/uwsf5UAbN6/mymeVwxHUHqayL5mMTk4xtNT3EpbqT7VVvnzCw7Af4VbZnEy6KKKg0CiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKcis7hEUsx4AHegBtaegMFluTjP7kgD6sKa+iaug+fTrheAeUI4PIrQ0PQtXd1C6fclrlhFCojO6VieFQfxHIxxRYCoyn0/AGoLzIib3A/mK2rjR7qJvLmhkjkH8LoRWffWcqW7jacgA4xg4zTaJTMaiiikUFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVo6F8k0soHzKmFPpk1nVpaKuVmOcfdH86a3EzSM02/JlmJPU7jXVfDVtafxlpV9p1pcajPZ3CskbNhRnIwXPCdevHrXPaRZf2hqEdqHEanLSP/cQck/l+uK6aW9jjsza2aNDZKcLGD/rP9pv7xPv/AICs69dUl5nJXrqkvM1tWuPE1nPBFd2+iqtiEPlteBmwp3Dvgk57ZrC8d6n/AG3/AGZcRW86fZbMQyu5D5fe7nBHRRvwAewqtNI853SMWOMD2HoKanmRHfGxUj9a4o41p7HIsdK+xztxIGQq0EDcY3bBmsi9jVCrINoYdPeur1ezR7b7dbqFAO2VOyk9GHsa5nUz/qx9a74zjOPMj0qVVVI3RSooopmoUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFamj4EEpPdgP0NZdaGmHEDe7/0poT2N7RpxEbpV4Z4sAj6j/wCt+VbMuPskOPU/pwP5VS0rSUbw+dZFxuYztbPEF+58oZST78/lV2Jklt1ReuNw/rXmYzWZ4uNfvka4RgTWj4h1SHVZ4podNtNPWO3jhKW6kByowXOT949TWe4yMEcimAZyMVxp20OK5JaqZILuEj5XgfP4DI/lXDakctGf9k/zrubpxY6Lc3DcPKvkxD1J6n8BmuE1D76fT+tepg0+RnsZenyNlWiiiuo9AKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACr9iSIBju5/kKoVftOLePjqW/pQDNWy1OawhljHz282BLH64OQR7j+taVvNG6iWCQSRk5BB5B/oawGG8kdjVnRNKuLl7t4bloDBGHyP4snGK569JTVzmrYeNVeZ0aTxuAGb5veiW4jtkMsgURjqzcVgwRauZljW6RckgNjngZ6Vn6pHdDUp7a5uGmaCQoWJ4ODjgdq5IYO8tWcccuu9XoaGt6xPqQjRsLBF/q0Axj3rCvvvp/u5/U1aPQCq1//AKxB6IP5mvSjFRVkelCEYRtErUUUUywooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK0IP+PeEDuD/AOhGs+tKAfu4hjpHn9TSYFmxt57y5jt7eMu7tgAV6f4a8MaPDp1ws0ZnunQtuuJSIBt5CgKVLHt3z2ArF8B6asdl9pYZkmJ7c7OgA+p/lXdtEYVEZwXAwT2X2FfP5hmc4T5KfQajc5D/AIRy3+0NO2n2seTx9meSFl+h3EfmDXKeJdEvLG5luiJJbd2z5rj5snru98969YMO4bscetQyIoRopo1khkGHRhkMK5aOcVoy97VE8tjw56q33+sX/cFdR470VdF1YLbkm0uF8yAnsO6/gf6Vy99/rV/3BX09KoqkFOOzGV6KKK0AKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACtEHCx+0a/yzWdWiAElUMNwAXI9eBSYHrfgcKY7AEZXEeP++Sf510kwzK5PrXNeG760a2gexAWJMbF/u4OQP6V1UmyVRcR8o/NfC41NVXc1WwkDIYyjEAqc/UVVvihjAAyd1LMdr8VGEaRhgZrlS1uQ1qcj8U4o38PadK5wVumQNjOFK5P8hXl+ogC4wpyAowcYzXoHxc1JHurTRomDfZAZJsHo7YwPqAP1rz29OZz/ALo/lX22WQlHDR5hEFFFFd4gooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAU9a0Jjidh6YH6VngZbFX5/+PmT/AHjQNGjoOuTaRc8gyW7/AH0/qK9I0HxPZzqDbXSOD96N2Ab8jXkbLuGCa27ew0s+G0nc4vj5jk7+cA4AxnpXm4zAUq+r0ZpFs9Zl1K08svK4hHcyMFH5k1yniLx9HaxG10No5Zzw1zjKp/u+p9+lclYaPZ3UU7vdPcCMHaEbAB2Fu/pisSNNiZI5rmw2UUYS5pO4TY6Z3llaWV2d3JZmY5JJ6k1Uuv8AXH6D+VW2xu5NVb3i5cDtj+Ve0jIhooopgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAD4RmZB6sKtsczSH/aP86rWgzdRD/bH86s28bT3SRJ96WQKPxNJlI3NA0eGe0fVNTleGxRikap/rLhx1Vc9AO7dvc113hvUrQXEVpNZ2kWlklXhk3eUoIxubb87kZzyRz6VgahMlzfLb264tbVRBboOmB3+pOSfc1JsWMbPvN3NcVbENOyPpMBlkXDmluJeWFut5NHC1m0YYqHRWUMM8EZzWPq1iYUDxKCoHzYOc+9az5pqFN4Sdco3BI6j3rKniJX1OnE5ZTlGy3OXbpVW95un+taus2jWV60H3lOGRh3B6Vk3X/HzJ/vEV6UXdXPk6kHCTi+hFRRRTICiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigCaxGbuP2bNTW0hjnjkU4ZWBB96iseLgH0Vj/46a3vAM+mw+IYk1SKJ7eeN4Q0i5ETMMK/4HH50mXDdGjoigyMzdVDN+PSpT3OKbaE219LbuMbiV/GpCpVip45rx6y1PvcG06asbHh6HQJbDU31m6uYriODNikSgh5cjhyegxnpWBdEbxinMcE1G/zNxQnexc1a5D4lUPptjcH76s0Z+nBH9a5W6ObmU/7Z/nXVeJWVILC0zlzmVh6ZwB/KuUn/wBc/wDvH+derSvyK58VmTTxErDKKKK0OEKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAJ7P77/wDXN/5GmBsGmKSpyDg07zG9v++RQNOxr2OrYAju9xx92TuPrXTW09tqEIZLiIT+m4AN/wDXrgi5PZfypN3sKwqYeM9T0sLmdTDqy1R350+8ZsLbyNnuqk5pLtbbSIjNqLp5wGY7VWy7n3A+6Pc1w8d5cIu1ZpVX0EhA/nTBKMklMk9eazhhVF3bOqtnk5xtGNmX7i7mvdRN1OQXkcEgcAegHsKzZeZXP+0amFwq8rGQw6HdVc9a6zxJS5ndhRRRQSFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH/9k=" alt="Reference Arduino Uno Traffic Light Circuit">
+          <p style="font-size:0.8rem; color:#CBD5E1; margin-top:10px; line-height:1.4;">
+            Arduino Uno connected via 4 jumper wires to a 3-LED Traffic Light Module (Green top, Yellow middle, Red bottom) with terminals <strong>GND, R, Y, G</strong>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4 & 5: PRACTICAL WORKSPACE & SIMULATION -->
+    <section id="page-4" class="page">
+      <div class="workspace-header-bar">
+        <div>
+          <strong style="color:var(--wr-blue-dark); font-size:1.05rem;">PART 1: PRACTICAL ASSEMBLY &amp; SIMULATION</strong>
+          <div style="font-size:0.82rem; color:var(--text-muted);" id="ws-student-tag">Student: —</div>
+        </div>
+
+        <div class="score-pill-live">
+          <div class="live-score-box">
+            Practical Score: <span id="live-practical-score">0</span> / 80
+          </div>
+          <button class="btn btn-outline btn-sm" onclick="resetWorkspace()">↺ Reset Board</button>
+          <button class="btn btn-primary" id="btn-to-objective" onclick="proceedToObjective()">
+            PROCEED TO PART 2 (OBJECTIVE TEST) →
+          </button>
+        </div>
+      </div>
+
+      <div class="workspace-grid">
+        <!-- LEFT PANEL: REFERENCE PHOTO & COMPONENT TRAY -->
+        <div class="panel-box">
+          <div class="panel-title">
+            <span>1. Reference Photo</span>
+          </div>
+          <div class="ref-photo-container">
+            <img src="data:image/jpeg;base64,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AGJ3iEjHcy8E+gz+dL4Rr3mbD3CygllZWB6MK5rxKAL2I46wg/qa1PCEk+pST2kxMixwtL5jclQOuTWd4rieG+hjfGRCB+pqG7otKzMeiiipLCiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKANDTtUls4WgMaTRMchXJ+U9yCK3tM8c6hp53WvnwydA6XDbhxjg1yNFArHXSeMXml82ZblpC25mZw+4+pyOauaZrMOoO8ULPG+MhWUD8RiuFrU8KAHX7UE8ZOfyNNSYnFHTX0Bad2eR9xOSSOPy7dazp2KJtA35ICnHNaesSI0zGLaq54AY81i6hIRbuQxyFP8We2KtmcVdiB5A42SQ7vTzRkVYMtxMNk1uk6nqNynP61y1FRdmtkehaJqK6VAy22khQ+DIgQ7ZCORvYkkqDg7eASOa5LxROk+pblnExCfMQc4YkkjPfr1FZm5sY3HHpmm0N3BKwUUUUhhRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVreEwP7ZjY9FVj+lZNavhk4v5G/uwsf5UAbN6/mymeVwxHUHqayL5mMTk4xtNT3EpbqT7VVvnzCw7Af4VbZnEy6KKKg0CiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKcis7hEUsx4AHegBtaegMFluTjP7kgD6sKa+iaug+fTrheAeUI4PIrQ0PQtXd1C6fclrlhFCojO6VieFQfxHIxxRYCoyn0/AGoLzIib3A/mK2rjR7qJvLmhkjkH8LoRWffWcqW7jacgA4xg4zTaJTMaiiikUFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAVo6F8k0soHzKmFPpk1nVpaKuVmOcfdH86a3EzSM02/JlmJPU7jXVfDVtafxlpV9p1pcajPZ3CskbNhRnIwXPCdevHrXPaRZf2hqEdqHEanLSP/cQck/l+uK6aW9jjsza2aNDZKcLGD/rP9pv7xPv/AICs69dUl5nJXrqkvM1tWuPE1nPBFd2+iqtiEPlteBmwp3Dvgk57ZrC8d6n/AG3/AGZcRW86fZbMQyu5D5fe7nBHRRvwAewqtNI853SMWOMD2HoKanmRHfGxUj9a4o41p7HIsdK+xztxIGQq0EDcY3bBmsi9jVCrINoYdPeur1ezR7b7dbqFAO2VOyk9GHsa5nUz/qx9a74zjOPMj0qVVVI3RSooopmoUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFamj4EEpPdgP0NZdaGmHEDe7/0poT2N7RpxEbpV4Z4sAj6j/wCt+VbMuPskOPU/pwP5VS0rSUbw+dZFxuYztbPEF+58oZST78/lV2Jklt1ReuNw/rXmYzWZ4uNfvka4RgTWj4h1SHVZ4podNtNPWO3jhKW6kByowXOT949TWe4yMEcimAZyMVxp20OK5JaqZILuEj5XgfP4DI/lXDakctGf9k/zrubpxY6Lc3DcPKvkxD1J6n8BmuE1D76fT+tepg0+RnsZenyNlWiiiuo9AKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACr9iSIBju5/kKoVftOLePjqW/pQDNWy1OawhljHz282BLH64OQR7j+taVvNG6iWCQSRk5BB5B/oawGG8kdjVnRNKuLl7t4bloDBGHyP4snGK569JTVzmrYeNVeZ0aTxuAGb5veiW4jtkMsgURjqzcVgwRauZljW6RckgNjngZ6Vn6pHdDUp7a5uGmaCQoWJ4ODjgdq5IYO8tWcccuu9XoaGt6xPqQjRsLBF/q0Axj3rCvvvp/u5/U1aPQCq1//AKxB6IP5mvSjFRVkelCEYRtErUUUUywooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAK0IP+PeEDuD/AOhGs+tKAfu4hjpHn9TSYFmxt57y5jt7eMu7tgAV6f4a8MaPDp1ws0ZnunQtuuJSIBt5CgKVLHt3z2ArF8B6asdl9pYZkmJ7c7OgA+p/lXdtEYVEZwXAwT2X2FfP5hmc4T5KfQajc5D/AIRy3+0NO2n2seTx9meSFl+h3EfmDXKeJdEvLG5luiJJbd2z5rj5snru98969YMO4bscetQyIoRopo1khkGHRhkMK5aOcVoy97VE8tjw56q33+sX/cFdR470VdF1YLbkm0uF8yAnsO6/gf6Vy99/rV/3BX09KoqkFOOzGV6KKK0AKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACtEHCx+0a/yzWdWiAElUMNwAXI9eBSYHrfgcKY7AEZXEeP++Sf510kwzK5PrXNeG760a2gexAWJMbF/u4OQP6V1UmyVRcR8o/NfC41NVXc1WwkDIYyjEAqc/UVVvihjAAyd1LMdr8VGEaRhgZrlS1uQ1qcj8U4o38PadK5wVumQNjOFK5P8hXl+ogC4wpyAowcYzXoHxc1JHurTRomDfZAZJsHo7YwPqAP1rz29OZz/ALo/lX22WQlHDR5hEFFFFd4gooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAU9a0Jjidh6YH6VngZbFX5/+PmT/AHjQNGjoOuTaRc8gyW7/AH0/qK9I0HxPZzqDbXSOD96N2Ab8jXkbLuGCa27ew0s+G0nc4vj5jk7+cA4AxnpXm4zAUq+r0ZpFs9Zl1K08svK4hHcyMFH5k1yniLx9HaxG10No5Zzw1zjKp/u+p9+lclYaPZ3UU7vdPcCMHaEbAB2Fu/pisSNNiZI5rmw2UUYS5pO4TY6Z3llaWV2d3JZmY5JJ6k1Uuv8AXH6D+VW2xu5NVb3i5cDtj+Ve0jIhooopgFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAD4RmZB6sKtsczSH/aP86rWgzdRD/bH86s28bT3SRJ96WQKPxNJlI3NA0eGe0fVNTleGxRikap/rLhx1Vc9AO7dvc113hvUrQXEVpNZ2kWlklXhk3eUoIxubb87kZzyRz6VgahMlzfLb264tbVRBboOmB3+pOSfc1JsWMbPvN3NcVbENOyPpMBlkXDmluJeWFut5NHC1m0YYqHRWUMM8EZzWPq1iYUDxKCoHzYOc+9az5pqFN4Sdco3BI6j3rKniJX1OnE5ZTlGy3OXbpVW95un+taus2jWV60H3lOGRh3B6Vk3X/HzJ/vEV6UXdXPk6kHCTi+hFRRRTICiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigCaxGbuP2bNTW0hjnjkU4ZWBB96iseLgH0Vj/46a3vAM+mw+IYk1SKJ7eeN4Q0i5ETMMK/4HH50mXDdGjoigyMzdVDN+PSpT3OKbaE219LbuMbiV/GpCpVip45rx6y1PvcG06asbHh6HQJbDU31m6uYriODNikSgh5cjhyegxnpWBdEbxinMcE1G/zNxQnexc1a5D4lUPptjcH76s0Z+nBH9a5W6ObmU/7Z/nXVeJWVILC0zlzmVh6ZwB/KuUn/wBc/wDvH+derSvyK58VmTTxErDKKKK0OEKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKACiiigAooooAKKKKAJ7P77/wDXN/5GmBsGmKSpyDg07zG9v++RQNOxr2OrYAju9xx92TuPrXTW09tqEIZLiIT+m4AN/wDXrgi5PZfypN3sKwqYeM9T0sLmdTDqy1R350+8ZsLbyNnuqk5pLtbbSIjNqLp5wGY7VWy7n3A+6Pc1w8d5cIu1ZpVX0EhA/nTBKMklMk9eazhhVF3bOqtnk5xtGNmX7i7mvdRN1OQXkcEgcAegHsKzZeZXP+0amFwq8rGQw6HdVc9a6zxJS5ndhRRRQSFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFABRRRQAUUUUAFFFFAH/9k=" alt="Arduino Traffic Light Reference">
+            <div class="ref-caption">Reproduce this exact wiring &amp; layout</div>
+          </div>
+
+          <div class="panel-title">
+            <span>2. Component Tray</span>
+            <small style="color:var(--wr-orange); font-size:0.72rem;">Drag or Click</small>
+          </div>
+
+          <div class="tray-list" id="component-tray">
+            <div class="tray-item" id="tray-arduino" data-comp="arduino">
+              <div class="tray-icon" style="background:#006699;">UNO</div>
+              <div class="tray-info">
+                <strong>ARDUINO UNO</strong>
+                <small>Blue PCB + USB + Output Pins</small>
+              </div>
+            </div>
+
+            <div class="tray-item" id="tray-traffic" data-comp="traffic">
+              <div class="tray-icon" style="background:#1E293B;">LED</div>
+              <div class="tray-info">
+                <strong>TRAFFIC LIGHT MODULE</strong>
+                <small>G / Y / R LEDs &amp; GND, R, Y, G pins</small>
+              </div>
+            </div>
+
+            <div class="tray-item" id="tray-wires" data-comp="wires">
+              <div class="tray-icon" style="background:var(--wr-orange);">4×</div>
+              <div class="tray-info">
+                <strong>4 JUMPER WIRES</strong>
+                <small>White, Brown, Black, Red</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Teacher Configurable Pin Mapping & Timer -->
+          <details class="teacher-drawer">
+            <summary>⚙ Teacher Settings (Pin Map &amp; Timer)</summary>
+            <div class="teacher-controls">
+              <div style="font-weight:700; margin-bottom:6px; color:var(--wr-blue-dark);">Arduino Output Pin Labels:</div>
+              <div class="teacher-row">
+                <span>RED Output Pin:</span>
+                <input type="text" id="cfg-pin-red" value="RED (D8)" onchange="updatePinLabels()">
+              </div>
+              <div class="teacher-row">
+                <span>YELLOW Output Pin:</span>
+                <input type="text" id="cfg-pin-yellow" value="YELLOW (D9)" onchange="updatePinLabels()">
+              </div>
+              <div class="teacher-row">
+                <span>GREEN Output Pin:</span>
+                <input type="text" id="cfg-pin-green" value="GREEN (D10)" onchange="updatePinLabels()">
+              </div>
+
+              <div style="font-weight:700; margin:10px 0 6px; color:var(--wr-blue-dark);">Traffic Light Timings (sec):</div>
+              <div class="teacher-row">
+                <span>Red (STOP):</span>
+                <input type="number" id="cfg-time-red" value="4" min="1" max="30">
+              </div>
+              <div class="teacher-row">
+                <span>Yellow (READY):</span>
+                <input type="number" id="cfg-time-yellow" value="2" min="1" max="30">
+              </div>
+              <div class="teacher-row">
+                <span>Green (GO):</span>
+                <input type="number" id="cfg-time-green" value="4" min="1" max="30">
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <!-- CENTER PANEL: INTERACTIVE ELECTRONICS ASSEMBLY BOARD -->
+        <div class="board-wrapper">
+          <div class="board-toolbar">
+            <span class="board-hint" id="board-status-hint">
+              Step 1: Drag the Arduino Uno &amp; Traffic Light Module from the tray onto the board (or click them).
+            </span>
+            <button class="btn btn-blue btn-sm" onclick="autoPlaceComponents()">Auto-Place Parts on Board</button>
+          </div>
+
+          <svg id="workbench-svg" viewBox="0 0 760 620" preserveAspectRatio="xMidYMid meet">
+            <defs>
+              <!-- Glow filters for illuminated LEDs -->
+              <filter id="glow-green" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="8" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <filter id="glow-yellow" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="8" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <filter id="glow-red" x="-60%" y="-60%" width="220%" height="220%">
+                <feGaussianBlur stdDeviation="8" result="blur" />
+                <feMerge>
+                  <feMergeNode in="blur" />
+                  <feMergeNode in="SourceGraphic" />
+                </feMerge>
+              </filter>
+              <linearGradient id="pcb-blue" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#0C5DA5"/>
+                <stop offset="100%" stop-color="#06376B"/>
+              </linearGradient>
+              <linearGradient id="usb-metal" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#E2E8F0"/>
+                <stop offset="50%" stop-color="#94A3B8"/>
+                <stop offset="100%" stop-color="#CBD5E1"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Snap Placement Guide Zones (Upper for Arduino, Lower for Traffic Light) -->
+            <g id="snap-guides" opacity="0.55">
+              <rect x="190" y="34" width="380" height="215" rx="14" fill="none" stroke="#3B82F6" stroke-width="2" stroke-dasharray="8 6"/>
+              <text x="380" y="26" text-anchor="middle" fill="#60A5FA" font-size="12" font-weight="700">UPPER ZONE: ARDUINO UNO</text>
+
+              <rect x="275" y="340" width="210" height="250" rx="14" fill="none" stroke="#FF6B00" stroke-width="2" stroke-dasharray="8 6"/>
+              <text x="380" y="608" text-anchor="middle" fill="#FDBA74" font-size="12" font-weight="700">LOWER ZONE: TRAFFIC LIGHT MODULE</text>
+            </g>
+
+            <!-- COMPONENT 1: ARDUINO UNO GROUP -->
+            <g id="comp-arduino" class="draggable-comp" style="display:none;" transform="translate(200, 42)">
+              <!-- Blue USB Cable entering left/right like reference -->
+              <rect x="-130" y="42" width="105" height="14" rx="4" fill="#1D4ED8" stroke="#60A5FA" stroke-width="1"/>
+              <rect x="-42" y="34" width="44" height="30" rx="5" fill="#2563EB" stroke="#93C5FD" stroke-width="1.5"/>
+
+              <!-- Main Blue PCB -->
+              <rect x="0" y="0" width="350" height="205" rx="10" fill="url(#pcb-blue)" stroke="#38BDF8" stroke-width="2"/>
+              <!-- Mounting holes -->
+              <circle cx="14" cy="14" r="5" fill="#131B26" stroke="#FACC15" stroke-width="1.5"/>
+              <circle cx="336" cy="14" r="5" fill="#131B26" stroke="#FACC15" stroke-width="1.5"/>
+              <circle cx="14" cy="191" r="5" fill="#131B26" stroke="#FACC15" stroke-width="1.5"/>
+              <circle cx="336" cy="191" r="5" fill="#131B26" stroke="#FACC15" stroke-width="1.5"/>
+
+              <!-- USB Silver Port -->
+              <rect x="-12" y="26" width="52" height="46" rx="4" fill="url(#usb-metal)" stroke="#475569" stroke-width="1.5"/>
+              <text x="14" y="53" text-anchor="middle" fill="#1E293B" font-size="10" font-weight="800">USB</text>
+
+              <!-- DC Power Barrel Jack -->
+              <rect x="-8" y="132" width="54" height="42" rx="4" fill="#1E293B" stroke="#475569" stroke-width="1.5"/>
+
+              <!-- ATmega328P DIP Chip -->
+              <rect x="135" y="108" width="165" height="36" rx="3" fill="#111827" stroke="#374151" stroke-width="1.5"/>
+              <text x="217" y="130" text-anchor="middle" fill="#9CA3AF" font-size="10" font-family="monospace">ATMEGA328P-PU</text>
+
+              <!-- ON Power LED -->
+              <circle cx="292" cy="64" r="5" fill="#22C55E" filter="url(#glow-green)"/>
+              <text x="292" y="79" text-anchor="middle" fill="#A7F3D0" font-size="9" font-weight="700">ON</text>
+
+              <!-- Board Silkscreen Title -->
+              <text x="115" y="76" fill="#FFFFFF" font-size="17" font-weight="900" letter-spacing="1">ARDUINO UNO</text>
+              <text x="115" y="92" fill="#BAE6FD" font-size="10" font-weight="700">PROGRAM LOADED: TRAFFIC_LIGHT.INO</text>
+
+              <!-- TOP DIGITAL HEADER BLOCK -->
+              <rect x="75" y="8" width="235" height="32" rx="5" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+              <text x="84" y="49" fill="#E2E8F0" font-size="9" font-weight="700">DIGITAL OUTPUT PINS</text>
+
+              <!-- Interactive Digital Pins: RED, YELLOW, GREEN -->
+              <!-- RED PIN -->
+              <g class="pin-hotspot" data-pin="ARD_RED">
+                <rect x="112" y="13" width="16" height="16" rx="3" fill="#1E293B" stroke="#EF4444" stroke-width="2"/>
+                <circle cx="120" cy="21" r="4" fill="#EF4444"/>
+                <text id="lbl-ard-red" x="120" y="62" text-anchor="middle" fill="#FCA5A5" font-size="9.5" font-weight="800">RED (D8)</text>
+              </g>
+
+              <!-- YELLOW PIN -->
+              <g class="pin-hotspot" data-pin="ARD_YELLOW">
+                <rect x="182" y="13" width="16" height="16" rx="3" fill="#1E293B" stroke="#FACC15" stroke-width="2"/>
+                <circle cx="190" cy="21" r="4" fill="#FACC15"/>
+                <text id="lbl-ard-yellow" x="190" y="62" text-anchor="middle" fill="#FDE047" font-size="9.5" font-weight="800">YELLOW (D9)</text>
+              </g>
+
+              <!-- GREEN PIN -->
+              <g class="pin-hotspot" data-pin="ARD_GREEN">
+                <rect x="255" y="13" width="16" height="16" rx="3" fill="#1E293B" stroke="#22C55E" stroke-width="2"/>
+                <circle cx="263" cy="21" r="4" fill="#22C55E"/>
+                <text id="lbl-ard-green" x="263" y="62" text-anchor="middle" fill="#86EFAC" font-size="9.5" font-weight="800">GREEN (D10)</text>
+              </g>
+
+              <!-- BOTTOM POWER / GND HEADER BLOCK -->
+              <rect x="95" y="164" width="195" height="32" rx="5" fill="#0F172A" stroke="#475569" stroke-width="1.5"/>
+              <text x="102" y="158" fill="#E2E8F0" font-size="9" font-weight="700">POWER / GND PINS</text>
+
+              <!-- 5V Decorative Pin -->
+              <rect x="112" y="172" width="14" height="14" rx="2" fill="#1E293B" stroke="#64748B" stroke-width="1.5"/>
+              <text x="119" y="158" text-anchor="middle" fill="#94A3B8" font-size="8.5" font-weight="700"></text>
+
+              <!-- Interactive GND PIN -->
+              <g class="pin-hotspot" data-pin="ARD_GND">
+                <rect x="152" y="170" width="18" height="18" rx="3" fill="#1E293B" stroke="#F8FAFC" stroke-width="2"/>
+                <circle cx="161" cy="179" r="4.5" fill="#F8FAFC"/>
+                <text x="161" y="158" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">GND</text>
+              </g>
+
+              <text x="235" y="183" fill="#94A3B8" font-size="9" font-weight="700">ANALOG IN A0-A5</text>
+            </g>
+
+            <!-- COMPONENT 2: TRAFFIC LIGHT MODULE GROUP -->
+            <g id="comp-traffic" class="draggable-comp" style="display:none;" transform="translate(290, 348)">
+              <!-- Mounting T-bar with 4-pin header at top (matching uploaded photograph!) -->
+              <rect x="10" y="16" width="160" height="34" rx="7" fill="#111827" stroke="#475569" stroke-width="2"/>
+              <!-- Mounting ear holes -->
+              <circle cx="22" cy="33" r="5" fill="#131B26" stroke="#64748B" stroke-width="1.5"/>
+              <circle cx="158" cy="33" r="5" fill="#131B26" stroke="#64748B" stroke-width="1.5"/>
+
+              <!-- Neck connecting header bar to LED housing -->
+              <rect x="74" y="48" width="32" height="24" fill="#111827" stroke="#334155" stroke-width="1.5"/>
+
+              <!-- Main Vertical Black Traffic Light Housing -->
+              <rect x="46" y="70" width="88" height="168" rx="12" fill="#0B0F17" stroke="#475569" stroke-width="2.5"/>
+
+              <!-- Four Terminal Pins at Top: GND, R, Y, G -->
+              <!-- GND Terminal -->
+              <g class="pin-hotspot" data-pin="TL_GND">
+                <rect x="42" y="6" width="18" height="22" rx="3" fill="#1E293B" stroke="#F8FAFC" stroke-width="2"/>
+                <circle cx="51" cy="14" r="4" fill="#F8FAFC"/>
+                <text x="51" y="42" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="900">GND</text>
+              </g>
+
+              <!-- R Terminal -->
+              <g class="pin-hotspot" data-pin="TL_R">
+                <rect x="68" y="6" width="18" height="22" rx="3" fill="#1E293B" stroke="#EF4444" stroke-width="2"/>
+                <circle cx="77" cy="14" r="4" fill="#EF4444"/>
+                <text x="77" y="42" text-anchor="middle" fill="#FCA5A5" font-size="10" font-weight="900">R</text>
+              </g>
+
+              <!-- Y Terminal -->
+              <g class="pin-hotspot" data-pin="TL_Y">
+                <rect x="94" y="6" width="18" height="22" rx="3" fill="#1E293B" stroke="#FACC15" stroke-width="2"/>
+                <circle cx="103" cy="14" r="4" fill="#FACC15"/>
+                <text x="103" y="42" text-anchor="middle" fill="#FDE047" font-size="10" font-weight="900">Y</text>
+              </g>
+
+              <!-- G Terminal -->
+              <g class="pin-hotspot" data-pin="TL_G">
+                <rect x="120" y="6" width="18" height="22" rx="3" fill="#1E293B" stroke="#22C55E" stroke-width="2"/>
+                <circle cx="129" cy="14" r="4" fill="#22C55E"/>
+                <text x="129" y="42" text-anchor="middle" fill="#86EFAC" font-size="10" font-weight="900">G</text>
+              </g>
+
+              <!-- LED 1 (TOP): GREEN LED -->
+              <circle cx="90" cy="102" r="22" fill="#064E3B" stroke="#1E293B" stroke-width="3"/>
+              <circle id="svg-led-green" cx="90" cy="102" r="18" fill="#15803D"/>
+              <ellipse cx="84" cy="96" rx="6" ry="4" fill="rgba(255,255,255,0.28)" transform="rotate(-25 84 96)"/>
+
+              <!-- LED 2 (MIDDLE): YELLOW LED -->
+              <circle cx="90" cy="154" r="22" fill="#713F12" stroke="#1E293B" stroke-width="3"/>
+              <circle id="svg-led-yellow" cx="90" cy="154" r="18" fill="#A16207"/>
+              <ellipse cx="84" cy="148" rx="6" ry="4" fill="rgba(255,255,255,0.28)" transform="rotate(-25 84 148)"/>
+
+              <!-- LED 3 (BOTTOM): RED LED -->
+              <circle cx="90" cy="206" r="22" fill="#7F1D1D" stroke="#1E293B" stroke-width="3"/>
+              <circle id="svg-led-red" cx="90" cy="206" r="18" fill="#991B1B"/>
+              <ellipse cx="84" cy="200" rx="6" ry="4" fill="rgba(255,255,255,0.28)" transform="rotate(-25 84 200)"/>
+            </g>
+
+            <!-- LAYER FOR FLEXIBLE JUMPER WIRES -->
+            <g id="wires-layer"></g>
+          </svg>
+        </div>
+
+        <!-- RIGHT PANEL: CONNECTION STATUS & AUTOMATIC SIMULATION -->
+        <div class="panel-box status-column">
+          <div class="panel-title">
+            <span>3. Connection Status</span>
+            <span style="font-size:0.75rem; color:var(--wr-blue);">20 Marks Each</span>
+          </div>
+
+          <table class="conn-table">
+            <thead>
+              <tr>
+                <th>Circuit Line</th>
+                <th>Status</th>
+                <th>Marks</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>1. Arduino GND → TL GND</td>
+                <td><span id="st-GND" class="status-badge pending">Not Wired</span></td>
+                <td id="mk-GND">0 / 20</td>
+              </tr>
+              <tr>
+                <td>2. Arduino RED → TL R</td>
+                <td><span id="st-RED" class="status-badge pending">Not Wired</span></td>
+                <td id="mk-RED">0 / 20</td>
+              </tr>
+              <tr>
+                <td>3. Arduino YEL → TL Y</td>
+                <td><span id="st-YELLOW" class="status-badge pending">Not Wired</span></td>
+                <td id="mk-YELLOW">0 / 20</td>
+              </tr>
+              <tr>
+                <td>4. Arduino GRN → TL G</td>
+                <td><span id="st-GREEN" class="status-badge pending">Not Wired</span></td>
+                <td id="mk-GREEN">0 / 20</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <!-- AUTOMATIC TRAFFIC LIGHT SIMULATION -->
+          <div class="sim-panel" id="sim-panel">
+            <div style="font-size:0.78rem; font-weight:800; color:#93C5FD; text-transform:uppercase; letter-spacing:0.6px; margin-bottom:8px;">
+              4. Traffic Light Simulation
+            </div>
+
+            <div class="sim-congrats" id="sim-congrats">
+              CONGRATULATIONS! YOU HAVE SUCCESSFULLY BUILT YOUR TRAFFIC LIGHT!
+            </div>
+
+            <div class="sim-display">
+              <div class="mini-housing" aria-label="Traffic Light Simulation Preview">
+                <div class="mini-bulb green" id="sim-bulb-green"></div>
+                <div class="mini-bulb yellow" id="sim-bulb-yellow"></div>
+                <div class="mini-bulb red" id="sim-bulb-red"></div>
+              </div>
+              <div class="sim-readout">
+                <div class="sim-stage-label" id="sim-stage-text">WAITING FOR CIRCUIT</div>
+                <div class="sim-command" id="sim-command-text">OFFLINE</div>
+                <div style="font-size:0.74rem; color:#CBD5E1;" id="sim-timer-text">Complete all 4 connections</div>
+              </div>
+            </div>
+
+            <div class="sim-note">
+              Offline simulation runs automatically once all 4 connections are valid. (Physical board control is not active in browser-only offline mode.)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 6: TWENTY OBJECTIVE QUESTIONS -->
+    <section id="page-6" class="page">
+      <div class="card quiz-container">
+        <div class="quiz-top-meta">
+          <div>
+            <span style="font-size:0.78rem; font-weight:800; color:var(--wr-orange); text-transform:uppercase;">Part 2: Objective Questions (20 Marks)</span>
+            <div class="q-counter" id="q-counter-label">Question 1 of 20</div>
+          </div>
+          <div class="unanswered-pill" id="unanswered-badge">Unanswered: 20</div>
+        </div>
+
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quiz-progress-bar" style="width: 5%;"></div>
+        </div>
+
+        <div class="question-text" id="q-text">Loading question...</div>
+
+        <div class="options-stack" id="q-options">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="quiz-nav-bar">
+          <button class="btn btn-outline" id="btn-q-prev" onclick="prevQuestion()">← Previous</button>
+          <button class="btn btn-outline btn-sm" onclick="goToPage(4)">Back to Practical Board</button>
+          <button class="btn btn-blue" id="btn-q-next" onclick="nextQuestion()">Next Question →</button>
+          <button class="btn btn-primary" id="btn-q-submit" onclick="confirmFinalSubmission()">SUBMIT EXAMINATION ✓</button>
+        </div>
+
+        <div class="q-dots-grid" id="q-dots-grid"></div>
+      </div>
+    </section>
+
+    <!-- PAGE 7: FINAL RESULTS DASHBOARD -->
+    <section id="page-7" class="page">
+      <div class="card report-card">
+        <div class="report-header">
+          <div style="display:flex; align-items:center; gap:14px;">
+            <div class="brand-logo" style="width:52px; height:52px;">WR</div>
+            <div>
+              <h2 style="color:var(--wr-blue-dark); font-size:1.45rem; line-height:1.15;">WISEROBOTICS EXAMINATION REPORT</h2>
+              <div style="color:var(--wr-orange); font-weight:800; font-size:0.8rem; letter-spacing:1.2px;">WE LEARN TO EARN • ARDUINO &amp; BASIC ELECTRONICS</div>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.8rem; color:var(--text-muted); font-weight:700;">PROJECT</div>
+            <div style="font-weight:800; color:var(--wr-blue);">ARDUINO TRAFFIC LIGHT</div>
+          </div>
+        </div>
+
+        <!-- Student Details -->
+        <div class="student-meta-grid">
+          <div class="meta-item">
+            <small>Student Name</small>
+            <strong id="rep-name">—</strong>
+          </div>
+          <div class="meta-item">
+            <small>Class / Grade</small>
+            <strong id="rep-class">—</strong>
+          </div>
+          <div class="meta-item">
+            <small>School Name</small>
+            <strong id="rep-school">—</strong>
+          </div>
+          <div class="meta-item">
+            <small>Examination Date</small>
+            <strong id="rep-date">—</strong>
+          </div>
+        </div>
+
+        <!-- Total Score Banner -->
+        <div class="total-hero-box">
+          <div>
+            <div style="font-size:0.85rem; text-transform:uppercase; letter-spacing:1px; opacity:0.85;">Total Examination Score</div>
+            <div class="score-big"><span id="rep-total">0</span> / 100</div>
+            <div style="font-size:1.1rem; font-weight:700; margin-top:4px;">Percentage: <span id="rep-percent">0%</span></div>
+          </div>
+          <div style="max-width:420px;">
+            <div class="perf-badge" id="rep-category">EXCELLENT ENGINEER!</div>
+            <p id="rep-feedback" style="font-size:0.95rem; line-height:1.45; color:#E2E8F0;">
+              Great job completing your Arduino traffic light project!
+            </p>
+          </div>
+        </div>
+
+        <!-- Detailed Score Breakdown -->
+        <div class="breakdown-grid">
+          <div class="breakdown-card">
+            <h3>Part 1: Practical Assembly (80 Marks)</h3>
+            <div class="score-line"><span>Ground Connection (GND → GND)</span><strong id="rep-p-gnd">0 / 20</strong></div>
+            <div class="score-line"><span>Red LED Connection (RED → R)</span><strong id="rep-p-red">0 / 20</strong></div>
+            <div class="score-line"><span>Yellow LED Connection (YELLOW → Y)</span><strong id="rep-p-yellow">0 / 20</strong></div>
+            <div class="score-line"><span>Green LED Connection (GREEN → G)</span><strong id="rep-p-green">0 / 20</strong></div>
+            <div class="score-line subtotal"><span>Practical Subtotal</span><span id="rep-p-sub">0 / 80</span></div>
+          </div>
+
+          <div class="breakdown-card">
+            <h3>Part 2: Objective Questions (20 Marks)</h3>
+            <div class="score-line"><span>Total Questions Attempted</span><strong id="rep-q-attempted">0 / 20</strong></div>
+            <div class="score-line"><span>Correct Answers (1 Mark Each)</span><strong id="rep-q-correct">0 / 20</strong></div>
+            <div class="score-line"><span>Incorrect / Unanswered</span><strong id="rep-q-wrong">0</strong></div>
+            <div class="score-line subtotal"><span>Objective Subtotal</span><span id="rep-q-sub">0 / 20</span></div>
+          </div>
+        </div>
+
+        <div class="report-actions">
+          <button class="btn btn-blue" id="btn-download-pdf" onclick="generateAndDownloadPDF()">📄 DOWNLOAD / PRINT PDF REPORT</button>
+          <button class="btn btn-outline" onclick="window.print()">🖨 Quick Browser Print</button>
+          <button class="btn btn-outline" onclick="toggleAnswerReview()">📋 REVIEW ANSWERS</button>
+          <button class="btn btn-primary" onclick="confirmRestart()">↺ RESTART EXAMINATION</button>
+        </div>
+
+        <!-- Objective Answer Review -->
+        <div class="review-section" id="review-section">
+          <h3 style="color:var(--wr-blue-dark); margin-bottom:14px;">Objective Questions Answer Review</h3>
+          <div id="review-list"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="modal-backdrop" id="confirm-modal">
+    <div class="modal-box">
+      <h3 id="modal-title">Confirm Action</h3>
+      <p id="modal-message">Are you sure?</p>
+      <div class="modal-btns">
+        <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+        <button class="btn btn-primary" id="modal-confirm-btn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* ==========================================================================
+   WISEROBOTICS ARDUINO TRAFFIC LIGHT EXAMINATION — APPLICATION STATE & LOGIC
+   ========================================================================== */
+
+const QUESTIONS = [
+  {
+    q: "1. What is the name of the board used in this project?",
+    options: ["Arduino Uno", "Television", "Calculator"],
+    answer: 0
+  },
+  {
+    q: "2. How many LED lights are on the traffic light module?",
+    options: ["Two", "Three", "Five"],
+    answer: 1
+  },
+  {
+    q: "3. Which colour is at the top of the traffic light?",
+    options: ["Red", "Green", "Yellow"],
+    answer: 1
+  },
+  {
+    q: "4. Which colour is in the middle?",
+    options: ["Yellow", "Red", "Green"],
+    answer: 0
+  },
+  {
+    q: "5. Which colour is at the bottom?",
+    options: ["Green", "Yellow", "Red"],
+    answer: 2
+  },
+  {
+    q: "6. What does the red traffic light mean?",
+    options: ["Stop", "Go", "Run"],
+    answer: 0
+  },
+  {
+    q: "7. What does the green traffic light mean?",
+    options: ["Stop", "Go", "Sleep"],
+    answer: 1
+  },
+  {
+    q: "8. What does the yellow traffic light mean?",
+    options: ["Get ready", "Sleep", "Stop forever"],
+    answer: 0
+  },
+  {
+    q: "9. What is the function of an Arduino Uno?",
+    options: ["To control electronic components.", "To wash clothes.", "To cook food."],
+    answer: 0
+  },
+  {
+    q: "10. What does LED stand for?",
+    options: ["Light Emitting Diode.", "Long Electric Device.", "Light Energy Door."],
+    answer: 0
+  },
+  {
+    q: "11. What does GND mean in an electronic circuit?",
+    options: ["Ground.", "Green.", "General Number."],
+    answer: 0
+  },
+  {
+    q: "12. Which terminal is used for the red LED connection?",
+    options: ["R", "Y", "GND"],
+    answer: 0
+  },
+  {
+    q: "13. Which terminal is used for the yellow LED?",
+    options: ["G", "Y", "R"],
+    answer: 1
+  },
+  {
+    q: "14. Which terminal is used for the green LED?",
+    options: ["G", "R", "Y"],
+    answer: 0
+  },
+  {
+    q: "15. What is the purpose of connecting wires?",
+    options: ["To connect electronic components.", "To produce rain.", "To change the colour of the board."],
+    answer: 0
+  },
+  {
+    q: "16. What happens when an LED receives the correct electrical connection and is switched on?",
+    options: ["It produces light.", "It produces water.", "It becomes a battery."],
+    answer: 0
+  },
+  {
+    q: "17. What is the purpose of the GND connection?",
+    options: ["To provide a common electrical reference and return path.", "To make the board bigger.", "To change the traffic light shape."],
+    answer: 0
+  },
+  {
+    q: "18. Which part of the Arduino Uno is used to connect it to a computer?",
+    options: ["USB port.", "LED bulb.", "Plastic cover."],
+    answer: 0
+  },
+  {
+    q: "19. What controls the traffic light sequence in this project?",
+    options: ["Arduino program.", "Mounting table.", "Connecting wire colour alone."],
+    answer: 0
+  },
+  {
+    q: "20. What should you check if one traffic light LED does not work?",
+    options: ["Its connections and circuit.", "The colour of the table.", "The size of the computer screen."],
+    answer: 0
+  }
+];
+
+const APP_STATE = {
+  currentPage: 1,
+  student: {
+    name: "",
+    grade: "",
+    school: "",
+    date: ""
+  },
+  componentsPlaced: {
+    arduino: false,
+    traffic: false,
+    wires: false
+  },
+  componentPos: {
+    arduino: { x: 205, y: 42 },
+    traffic: { x: 290, y: 348 }
+  },
+  // Four jumper wires resembling the uploaded photo (White, Brown, Black, Red)
+  wires: [
+    { id: "w1", color: "#F8FAFC", strokeOutline: "#64748B", label: "White", x1: 95, y1: 120, x2: 95, y2: 260, pinA: null, pinB: null },
+    { id: "w2", color: "#92400E", strokeOutline: "#451A03", label: "Brown", x1: 115, y1: 140, x2: 115, y2: 280, pinA: null, pinB: null },
+    { id: "w3", color: "#1E293B", strokeOutline: "#94A3B8", label: "Black", x1: 135, y1: 160, x2: 135, y2: 300, pinA: null, pinB: null },
+    { id: "w4", color: "#EF4444", strokeOutline: "#7F1D1D", label: "Red",   x1: 155, y1: 180, x2: 155, y2: 320, pinA: null, pinB: null }
+  ],
+  connections: {
+    GND: false,
+    RED: false,
+    YELLOW: false,
+    GREEN: false
+  },
+  practicalScore: 0,
+  simRunning: false,
+  simStage: 0, // 0: RED, 1: YELLOW, 2: GREEN
+  simTimerId: null,
+  currentQuestionIndex: 0,
+  objectiveAnswers: new Array(20).fill(null),
+  examSubmitted: false
+};
+
+// Pin local offsets relative to each component's top-left (translate x, y)
+const PIN_DEFINITIONS = {
+  ARD_RED:    { comp: "arduino", lx: 120, ly: 21 },
+  ARD_YELLOW: { comp: "arduino", lx: 190, ly: 21 },
+  ARD_GREEN:  { comp: "arduino", lx: 263, ly: 21 },
+  ARD_GND:    { comp: "arduino", lx: 161, ly: 179 },
+  TL_GND:     { comp: "traffic", lx: 51,  ly: 14 },
+  TL_R:       { comp: "traffic", lx: 77,  ly: 14 },
+  TL_Y:       { comp: "traffic", lx: 103, ly: 14 },
+  TL_G:       { comp: "traffic", lx: 129, ly: 14 }
+};
+
+// Initialize default date to today
+document.addEventListener("DOMContentLoaded", () => {
+  const today = new Date().toISOString().split("T")[0];
+  document.getElementById("stu-date").value = today;
+  initDragAndDrop();
+  renderQuizDots();
+});
+
+/* ==========================================================================
+   NAVIGATION & EXAMINATION FLOW
+   ========================================================================== */
+function goToPage(pageNum) {
+  // Enforce completing practical before moving to objective (page 6) unless already unlocked
+  if (pageNum === 6 && APP_STATE.practicalScore < 80) {
+    // Allow teacher/student prompt if not all 4 connected
+  }
+
+  APP_STATE.currentPage = pageNum;
+  document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+  const target = document.getElementById(`page-${pageNum}`);
+  if (target) target.classList.add("active");
+
+  updateStepper(pageNum);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateStepper(activePage) {
+  document.querySelectorAll(".step-item").forEach(item => {
+    const step = parseInt(item.getAttribute("data-step"), 10);
+    item.classList.remove("active", "done");
+    if (step === activePage) {
+      item.classList.add("active");
+    } else if (step < activePage) {
+      item.classList.add("done");
+    }
+  });
+}
+
+function submitRegistration() {
+  const name = document.getElementById("stu-name").value.trim();
+  const grade = document.getElementById("stu-class").value.trim();
+  const school = document.getElementById("stu-school").value.trim();
+  const date = document.getElementById("stu-date").value;
+
+  const errEl = document.getElementById("reg-error");
+  if (!name || !grade || !school || !date) {
+    errEl.style.display = "block";
+    return;
+  }
+  errEl.style.display = "none";
+
+  APP_STATE.student = { name, grade, school, date };
+  document.getElementById("ws-student-tag").textContent = `Student: ${name} | Class: ${grade} | School: ${school}`;
+  goToPage(3);
+}
+
+function enterWorkspace() {
+  goToPage(4);
+}
+
+/* ==========================================================================
+   COMPONENT TRAY & SVG WORKSPACE INTERACTION (POINTER EVENTS)
+   ========================================================================== */
+function getPinWorldCoords(pinId) {
+  const def = PIN_DEFINITIONS[pinId];
+  if (!def) return null;
+  const base = APP_STATE.componentPos[def.comp];
+  return { x: base.x + def.lx, y: base.y + def.ly };
+}
+
+function placeComponentFromTray(compKey) {
+  if (compKey === "arduino" && !APP_STATE.componentsPlaced.arduino) {
+    APP_STATE.componentsPlaced.arduino = true;
+    const el = document.getElementById("comp-arduino");
+    el.style.display = "block";
+    el.setAttribute("transform", `translate(${APP_STATE.componentPos.arduino.x}, ${APP_STATE.componentPos.arduino.y})`);
+    document.getElementById("tray-arduino").classList.add("placed");
+  } else if (compKey === "traffic" && !APP_STATE.componentsPlaced.traffic) {
+    APP_STATE.componentsPlaced.traffic = true;
+    const el = document.getElementById("comp-traffic");
+    el.style.display = "block";
+    el.setAttribute("transform", `translate(${APP_STATE.componentPos.traffic.x}, ${APP_STATE.componentPos.traffic.y})`);
+    document.getElementById("tray-traffic").classList.add("placed");
+  } else if (compKey === "wires" && !APP_STATE.componentsPlaced.wires) {
+    APP_STATE.componentsPlaced.wires = true;
+    document.getElementById("tray-wires").classList.add("placed");
+    renderWires();
+  }
+  updateWorkspaceHint();
+}
+
+function autoPlaceComponents() {
+  placeComponentFromTray("arduino");
+  placeComponentFromTray("traffic");
+  placeComponentFromTray("wires");
+}
+
+function updateWorkspaceHint() {
+  const hint = document.getElementById("board-status-hint");
+  const { arduino, traffic, wires } = APP_STATE.componentsPlaced;
+  if (!arduino || !traffic) {
+    hint.textContent = "Step 1: Click or drag the Arduino Uno and Traffic Light Module into the workspace.";
+  } else if (!wires) {
+    hint.textContent = "Step 2: Click or drag the 4 Jumper Wires from the tray onto the workspace.";
+  } else if (APP_STATE.practicalScore < 80) {
+    hint.textContent = "Step 3: Drag each wire endpoint (circle handle) onto the matching Arduino & Traffic Light terminals!";
+  } else {
+    hint.textContent = "Circuit Complete (80/80 Marks)! Watch the Traffic Light simulation run, then proceed to Part 2.";
+  }
+}
+
+function initDragAndDrop() {
+  // Tray click or drag support
+  document.querySelectorAll(".tray-item").forEach(item => {
+    const compKey = item.getAttribute("data-comp");
+    item.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      placeComponentFromTray(compKey);
+    });
+  });
+
+  const svg = document.getElementById("workbench-svg");
+  let activeDrag = null; // { type: 'comp'|'wireEnd', id, end: 'A'|'B', offsetX, offsetY }
+
+  function clientToSvg(clientX, clientY) {
+    const pt = svg.createSVGPoint();
+    pt.x = clientX;
+    pt.y = clientY;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return { x: 0, y: 0 };
+    return pt.matrixTransform(ctm.inverse());
+  }
+
+  // Component Dragging
+  ["arduino", "traffic"].forEach(compKey => {
+    const group = document.getElementById(`comp-${compKey}`);
+    group.addEventListener("pointerdown", (e) => {
+      // If user clicked directly on a pin hotspot while a wire isn't dragged, allow dragging component
+      e.preventDefault();
+      e.stopPropagation();
+      const pt = clientToSvg(e.clientX, e.clientY);
+      activeDrag = {
+        type: "comp",
+        id: compKey,
+        offsetX: pt.x - APP_STATE.componentPos[compKey].x,
+        offsetY: pt.y - APP_STATE.componentPos[compKey].y
+      };
+      group.setPointerCapture(e.pointerId);
+    });
+  });
+
+  // Wire Endpoint Dragging via event delegation on wires-layer
+  const wiresLayer = document.getElementById("wires-layer");
+  wiresLayer.addEventListener("pointerdown", (e) => {
+    const handle = e.target.closest(".wire-handle");
+    if (!handle) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const wireId = handle.getAttribute("data-wire");
+    const end = handle.getAttribute("data-end"); // 'A' or 'B'
+    const wire = APP_STATE.wires.find(w => w.id === wireId);
+    if (!wire) return;
+
+    // Detach existing pin if any so student can move it freely
+    if (end === "A") wire.pinA = null;
+    if (end === "B") wire.pinB = null;
+
+    activeDrag = {
+      type: "wireEnd",
+      id: wireId,
+      end: end
+    };
+    validateConnections();
+    renderWires();
+  });
+
+  svg.addEventListener("pointermove", (e) => {
+    if (!activeDrag) return;
+    e.preventDefault();
+    const pt = clientToSvg(e.clientX, e.clientY);
+
+    if (activeDrag.type === "comp") {
+      const compKey = activeDrag.id;
+      let nx = pt.x - activeDrag.offsetX;
+      let ny = pt.y - activeDrag.offsetY;
+
+      // Keep component inside workspace bounds
+      const maxW = compKey === "arduino" ? 400 : 570;
+      const maxH = compKey === "arduino" ? 405 : 370;
+      nx = Math.max(140, Math.min(maxW, nx));
+      ny = Math.max(10, Math.min(maxH, ny));
+
+      // Gentle magnetic snap to upper/lower zones if close
+      if (compKey === "arduino" && Math.abs(nx - 205) < 22 && Math.abs(ny - 42) < 22) {
+        nx = 205; ny = 42;
+      }
+      if (compKey === "traffic" && Math.abs(nx - 290) < 22 && Math.abs(ny - 348) < 22) {
+        nx = 290; ny = 348;
+      }
+
+      APP_STATE.componentPos[compKey] = { x: nx, y: ny };
+      document.getElementById(`comp-${compKey}`).setAttribute("transform", `translate(${nx}, ${ny})`);
+
+      // Update any snapped wire endpoints attached to this component
+      syncSnappedWires();
+      renderWires();
+    } else if (activeDrag.type === "wireEnd") {
+      const wire = APP_STATE.wires.find(w => w.id === activeDrag.id);
+      if (!wire) return;
+      const clampedX = Math.max(15, Math.min(745, pt.x));
+      const clampedY = Math.max(15, Math.min(605, pt.y));
+      if (activeDrag.end === "A") {
+        wire.x1 = clampedX;
+        wire.y1 = clampedY;
+      } else {
+        wire.x2 = clampedX;
+        wire.y2 = clampedY;
+      }
+      renderWires();
+    }
+  });
+
+  window.addEventListener("pointerup", () => {
+    if (!activeDrag) return;
+    if (activeDrag.type === "wireEnd") {
+      const wire = APP_STATE.wires.find(w => w.id === activeDrag.id);
+      if (wire) {
+        const px = activeDrag.end === "A" ? wire.x1 : wire.x2;
+        const py = activeDrag.end === "A" ? wire.y1 : wire.y2;
+        const snappedPin = findNearestAvailablePin(px, py, wire.id, activeDrag.end);
+        if (snappedPin) {
+          const coords = getPinWorldCoords(snappedPin);
+          if (activeDrag.end === "A") {
+            wire.pinA = snappedPin;
+            wire.x1 = coords.x;
+            wire.y1 = coords.y;
+          } else {
+            wire.pinB = snappedPin;
+            wire.x2 = coords.x;
+            wire.y2 = coords.y;
+          }
+        }
+      }
+      validateConnections();
+      renderWires();
+    }
+    activeDrag = null;
+  });
+}
+
+function findNearestAvailablePin(x, y, currentWireId, currentEnd) {
+  const SNAP_RADIUS = 24;
+  let bestPin = null;
+  let bestDist = SNAP_RADIUS;
+
+  for (const [pinId, def] of Object.entries(PIN_DEFINITIONS)) {
+    if (!APP_STATE.componentsPlaced[def.comp]) continue;
+    const coords = getPinWorldCoords(pinId);
+    const dist = Math.hypot(x - coords.x, y - coords.y);
+    if (dist <= bestDist) {
+      // Prevent two endpoints occupying the exact same terminal pin
+      const alreadyOccupied = APP_STATE.wires.some(w => {
+        if (w.id === currentWireId) {
+          return (currentEnd === "A" ? w.pinB === pinId : w.pinA === pinId);
+        }
+        return w.pinA === pinId || w.pinB === pinId;
+      });
+      if (!alreadyOccupied) {
+        bestDist = dist;
+        bestPin = pinId;
+      }
+    }
+  }
+  return bestPin;
+}
+
+function syncSnappedWires() {
+  APP_STATE.wires.forEach(w => {
+    if (w.pinA) {
+      const c = getPinWorldCoords(w.pinA);
+      if (c) { w.x1 = c.x; w.y1 = c.y; }
+    }
+    if (w.pinB) {
+      const c = getPinWorldCoords(w.pinB);
+      if (c) { w.x2 = c.x; w.y2 = c.y; }
+    }
+  });
+}
+
+function renderWires() {
+  const layer = document.getElementById("wires-layer");
+  if (!APP_STATE.componentsPlaced.wires) {
+    layer.innerHTML = "";
+    return;
+  }
+
+  let svgMarkup = "";
+  APP_STATE.wires.forEach(w => {
+    // Natural curved jumper wire path (cubic bezier arching smoothly)
+    const midX = (w.x1 + w.x2) / 2;
+    const archOffset = Math.min(65, Math.abs(w.y2 - w.y1) * 0.25 + 24);
+    const cp1x = w.x1 + (midX - w.x1) * 0.35;
+    const cp1y = w.y1 - archOffset;
+    const cp2x = w.x2 - (w.x2 - midX) * 0.35;
+    const cp2y = w.y2 - archOffset;
+
+    const d = `M ${w.x1} ${w.y1} C ${cp1x} ${cp1y}, ${cp2x} ${cp2y}, ${w.x2} ${w.y2}`;
+
+    const snappedA = Boolean(w.pinA);
+    const snappedB = Boolean(w.pinB);
+
+    svgMarkup += `
+      <g>
+        <!-- Wire shadow -->
+        <path d="${d}" fill="none" stroke="rgba(0,0,0,0.45)" stroke-width="7" stroke-linecap="round"/>
+        <!-- Wire outer insulation -->
+        <path d="${d}" fill="none" stroke="${w.strokeOutline}" stroke-width="6.5" stroke-linecap="round"/>
+        <!-- Wire core colour -->
+        <path d="${d}" fill="none" stroke="${w.color}" stroke-width="4.2" stroke-linecap="round"/>
+
+        <!-- Dupont Connector Boot & Draggable Handle A -->
+        <circle class="wire-handle" data-wire="${w.id}" data-end="A"
+          cx="${w.x1}" cy="${w.y1}" r="${snappedA ? 8.5 : 10}"
+          fill="${snappedA ? '#10B981' : w.color}"
+          stroke="#FFFFFF" stroke-width="2.5"/>
+
+        <!-- Dupont Connector Boot & Draggable Handle B -->
+        <circle class="wire-handle" data-wire="${w.id}" data-end="B"
+          cx="${w.x2}" cy="${w.y2}" r="${snappedB ? 8.5 : 10}"
+          fill="${snappedB ? '#10B981' : w.color}"
+          stroke="#FFFFFF" stroke-width="2.5"/>
+      </g>
+    `;
+  });
+
+  layer.innerHTML = svgMarkup;
+}
+
+/* ==========================================================================
+   CONNECTION VALIDATION & AUTOMATIC MARKING (20 MARKS PER CONNECTION)
+   ========================================================================== */
+function checkPairConnected(pin1, pin2) {
+  return APP_STATE.wires.some(w =>
+    (w.pinA === pin1 && w.pinB === pin2) ||
+    (w.pinA === pin2 && w.pinB === pin1)
+  );
+}
+
+function validateConnections() {
+  const gndOk = checkPairConnected("ARD_GND", "TL_GND");
+  const redOk = checkPairConnected("ARD_RED", "TL_R");
+  const yelOk = checkPairConnected("ARD_YELLOW", "TL_Y");
+  const grnOk = checkPairConnected("ARD_GREEN", "TL_G");
+
+  APP_STATE.connections = {
+    GND: gndOk,
+    RED: redOk,
+    YELLOW: yelOk,
+    GREEN: grnOk
+  };
+
+  let score = 0;
+  if (gndOk) score += 20;
+  if (redOk) score += 20;
+  if (yelOk) score += 20;
+  if (grnOk) score += 20;
+
+  APP_STATE.practicalScore = score;
+  document.getElementById("live-practical-score").textContent = score;
+
+  updateStatusRow("GND", gndOk, "ARD_GND", "TL_GND");
+  updateStatusRow("RED", redOk, "ARD_RED", "TL_R");
+  updateStatusRow("YELLOW", yelOk, "ARD_YELLOW", "TL_Y");
+  updateStatusRow("GREEN", grnOk, "ARD_GREEN", "TL_G");
+
+  updateWorkspaceHint();
+
+  // Trigger or stop Automatic Traffic Light Simulation
+  if (gndOk && redOk && yelOk && grnOk) {
+    startTrafficSimulation();
+    // Advance stepper highlight to Step 5 (Traffic Light Test) while keeping workspace visible
+    updateStepper(5);
+  } else {
+    stopTrafficSimulation();
+    if (APP_STATE.currentPage === 4) {
+      updateStepper(4);
+    }
+  }
+}
+
+function updateStatusRow(key, isCorrect, ardPin, tlPin) {
+  const stEl = document.getElementById(`st-${key}`);
+  const mkEl = document.getElementById(`mk-${key}`);
+
+  if (isCorrect) {
+    stEl.className = "status-badge ok";
+    stEl.textContent = "Connected ✓";
+    mkEl.textContent = "20 / 20";
+  } else {
+    // Check if either terminal has a wrong connection
+    const wrongWire = APP_STATE.wires.some(w =>
+      (w.pinA === ardPin || w.pinB === ardPin || w.pinA === tlPin || w.pinB === tlPin)
+    );
+    if (wrongWire) {
+      stEl.className = "status-badge err";
+      stEl.textContent = "Wrong Pin ✗";
+    } else {
+      stEl.className = "status-badge pending";
+      stEl.textContent = "Not Wired";
+    }
+    mkEl.textContent = "0 / 20";
+  }
+}
+
+function updatePinLabels() {
+  const r = document.getElementById("cfg-pin-red").value.trim() || "RED (D8)";
+  const y = document.getElementById("cfg-pin-yellow").value.trim() || "YELLOW (D9)";
+  const g = document.getElementById("cfg-pin-green").value.trim() || "GREEN (D10)";
+  document.getElementById("lbl-ard-red").textContent = r;
+  document.getElementById("lbl-ard-yellow").textContent = y;
+  document.getElementById("lbl-ard-green").textContent = g;
+}
+
+/* ==========================================================================
+   AUTOMATIC TRAFFIC LIGHT SIMULATION (MANDATORY SEQUENCE: RED -> YELLOW -> GREEN)
+   ========================================================================== */
+function startTrafficSimulation() {
+  if (APP_STATE.simRunning) return;
+  APP_STATE.simRunning = true;
+
+  document.getElementById("sim-panel").classList.add("active-sim");
+  document.getElementById("sim-congrats").classList.add("visible");
+
+  let stageIndex = 0; // 0 = RED, 1 = YELLOW, 2 = GREEN
+
+  function runStage() {
+    if (!APP_STATE.simRunning) return;
+
+    const tRed = Math.max(1, parseInt(document.getElementById("cfg-time-red").value, 10) || 4) * 1000;
+    const tYellow = Math.max(1, parseInt(document.getElementById("cfg-time-yellow").value, 10) || 2) * 1000;
+    const tGreen = Math.max(1, parseInt(document.getElementById("cfg-time-green").value, 10) || 4) * 1000;
+
+    const stageEl = document.getElementById("sim-stage-text");
+    const cmdEl = document.getElementById("sim-command-text");
+    const timerEl = document.getElementById("sim-timer-text");
+
+    if (stageIndex === 0) {
+      // STAGE 1: RED LIGHT -> STOP
+      setHardwareLEDs(true, false, false);
+      stageEl.textContent = "STAGE 1: RED LIGHT";
+      cmdEl.textContent = "STOP";
+      cmdEl.className = "sim-command stop";
+      timerEl.textContent = `Duration: ${tRed / 1000}s`;
+      stageIndex = 1;
+      APP_STATE.simTimerId = setTimeout(runStage, tRed);
+    } else if (stageIndex === 1) {
+      // STAGE 2: YELLOW LIGHT -> GET READY
+      setHardwareLEDs(false, true, false);
+      stageEl.textContent = "STAGE 2: YELLOW LIGHT";
+      cmdEl.textContent = "GET READY";
+      cmdEl.className = "sim-command ready";
+      timerEl.textContent = `Duration: ${tYellow / 1000}s`;
+      stageIndex = 2;
+      APP_STATE.simTimerId = setTimeout(runStage, tYellow);
+    } else {
+      // STAGE 3: GREEN LIGHT -> GO
+      setHardwareLEDs(false, false, true);
+      stageEl.textContent = "STAGE 3: GREEN LIGHT";
+      cmdEl.textContent = "GO";
+      cmdEl.className = "sim-command go";
+      timerEl.textContent = `Duration: ${tGreen / 1000}s`;
+      stageIndex = 0;
+      APP_STATE.simTimerId = setTimeout(runStage, tGreen);
+    }
+  }
+
+  runStage();
+}
+
+function stopTrafficSimulation() {
+  APP_STATE.simRunning = false;
+  if (APP_STATE.simTimerId) {
+    clearTimeout(APP_STATE.simTimerId);
+    APP_STATE.simTimerId = null;
+  }
+  setHardwareLEDs(false, false, false);
+  document.getElementById("sim-panel").classList.remove("active-sim");
+  document.getElementById("sim-congrats").classList.remove("visible");
+  document.getElementById("sim-stage-text").textContent = "WAITING FOR CIRCUIT";
+  const cmdEl = document.getElementById("sim-command-text");
+  cmdEl.textContent = "OFFLINE";
+  cmdEl.className = "sim-command";
+  document.getElementById("sim-timer-text").textContent = "Complete all 4 connections";
+}
+
+function setHardwareLEDs(redOn, yellowOn, greenOn) {
+  // Update Mini Simulation Bulbs
+  document.getElementById("sim-bulb-red").classList.toggle("on", redOn);
+  document.getElementById("sim-bulb-yellow").classList.toggle("on", yellowOn);
+  document.getElementById("sim-bulb-green").classList.toggle("on", greenOn);
+
+  // Update Main Workspace Traffic Light Module LEDs
+  const svgRed = document.getElementById("svg-led-red");
+  const svgYel = document.getElementById("svg-led-yellow");
+  const svgGrn = document.getElementById("svg-led-green");
+
+  if (redOn) {
+    svgRed.setAttribute("fill", "#FF3B3B");
+    svgRed.setAttribute("filter", "url(#glow-red)");
+  } else {
+    svgRed.setAttribute("fill", "#991B1B");
+    svgRed.removeAttribute("filter");
+  }
+
+  if (yellowOn) {
+    svgYel.setAttribute("fill", "#FDE047");
+    svgYel.setAttribute("filter", "url(#glow-yellow)");
+  } else {
+    svgYel.setAttribute("fill", "#A16207");
+    svgYel.removeAttribute("filter");
+  }
+
+  if (greenOn) {
+    svgGrn.setAttribute("fill", "#22C55E");
+    svgGrn.setAttribute("filter", "url(#glow-green)");
+  } else {
+    svgGrn.setAttribute("fill", "#15803D");
+    svgGrn.removeAttribute("filter");
+  }
+}
+
+function resetWorkspace() {
+  stopTrafficSimulation();
+  APP_STATE.componentsPlaced = { arduino: false, traffic: false, wires: false };
+  APP_STATE.componentPos = { arduino: { x: 205, y: 42 }, traffic: { x: 290, y: 348 } };
+  APP_STATE.wires = [
+    { id: "w1", color: "#F8FAFC", strokeOutline: "#64748B", label: "White", x1: 95, y1: 120, x2: 95, y2: 260, pinA: null, pinB: null },
+    { id: "w2", color: "#92400E", strokeOutline: "#451A03", label: "Brown", x1: 115, y1: 140, x2: 115, y2: 280, pinA: null, pinB: null },
+    { id: "w3", color: "#1E293B", strokeOutline: "#94A3B8", label: "Black", x1: 135, y1: 160, x2: 135, y2: 300, pinA: null, pinB: null },
+    { id: "w4", color: "#EF4444", strokeOutline: "#7F1D1D", label: "Red",   x1: 155, y1: 180, x2: 155, y2: 320, pinA: null, pinB: null }
+  ];
+
+  document.getElementById("comp-arduino").style.display = "none";
+  document.getElementById("comp-traffic").style.display = "none";
+  document.querySelectorAll(".tray-item").forEach(el => el.classList.remove("placed"));
+
+  renderWires();
+  validateConnections();
+}
+
+function proceedToObjective() {
+  if (APP_STATE.practicalScore < 80) {
+    openModal(
+      "Practical Circuit Incomplete",
+      `You currently have ${APP_STATE.practicalScore} / 80 practical marks. It is recommended to complete all 4 connections and test your traffic light first. Do you still want to move to Part 2 now?`,
+      () => {
+        closeModal();
+        renderQuestion(0);
+        goToPage(6);
+      }
+    );
+  } else {
+    renderQuestion(0);
+    goToPage(6);
+  }
+}
+
+/* ==========================================================================
+   PART 2: TWENTY OBJECTIVE QUESTIONS (ONE QUESTION PER PAGE)
+   ========================================================================== */
+function renderQuestion(idx) {
+  APP_STATE.currentQuestionIndex = idx;
+  const qObj = QUESTIONS[idx];
+
+  document.getElementById("q-counter-label").textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
+  const unansweredCount = APP_STATE.objectiveAnswers.filter(a => a === null).length;
+  document.getElementById("unanswered-badge").textContent = `Unanswered: ${unansweredCount}`;
+
+  const pct = ((idx + 1) / QUESTIONS.length) * 100;
+  document.getElementById("quiz-progress-bar").style.width = `${pct}%`;
+
+  document.getElementById("q-text").textContent = qObj.q;
+
+  const letters = ["A", "B", "C"];
+  const optionsContainer = document.getElementById("q-options");
+  optionsContainer.innerHTML = "";
+
+  qObj.options.forEach((optText, optIdx) => {
+    const btn = document.createElement("button");
+    btn.className = "option-btn" + (APP_STATE.objectiveAnswers[idx] === optIdx ? " selected" : "");
+    btn.innerHTML = `<span class="option-letter">${letters[optIdx]}</span><span>${optText}</span>`;
+    btn.onclick = () => selectOption(idx, optIdx);
+    optionsContainer.appendChild(btn);
+  });
+
+  document.getElementById("btn-q-prev").disabled = (idx === 0);
+  document.getElementById("btn-q-next").style.display = (idx === QUESTIONS.length - 1) ? "none" : "inline-flex";
+
+  renderQuizDots();
+}
+
+function selectOption(qIdx, optIdx) {
+  APP_STATE.objectiveAnswers[qIdx] = optIdx;
+  renderQuestion(qIdx);
+}
+
+function prevQuestion() {
+  if (APP_STATE.currentQuestionIndex > 0) {
+    renderQuestion(APP_STATE.currentQuestionIndex - 1);
+  }
+}
+
+function nextQuestion() {
+  if (APP_STATE.currentQuestionIndex < QUESTIONS.length - 1) {
+    renderQuestion(APP_STATE.currentQuestionIndex + 1);
+  }
+}
+
+function renderQuizDots() {
+  const grid = document.getElementById("q-dots-grid");
+  if (!grid) return;
+  grid.innerHTML = "";
+  QUESTIONS.forEach((_, i) => {
+    const dot = document.createElement("button");
+    dot.className = "q-dot";
+    if (APP_STATE.objectiveAnswers[i] !== null) dot.classList.add("answered");
+    if (i === APP_STATE.currentQuestionIndex) dot.classList.add("current");
+    dot.textContent = i + 1;
+    dot.title = `Go to Question ${i + 1}`;
+    dot.onclick = () => renderQuestion(i);
+    grid.appendChild(dot);
+  });
+}
+
+function confirmFinalSubmission() {
+  const unanswered = APP_STATE.objectiveAnswers.filter(a => a === null).length;
+  const msg = unanswered > 0
+    ? `You still have ${unanswered} unanswered objective question(s). Are you sure you want to submit your examination now?`
+    : "You have answered all 20 objective questions. Submit your examination and view your final score report?";
+
+  openModal("Submit End-of-Term Examination", msg, () => {
+    closeModal();
+    finalizeExamination();
+  });
+}
+
+/* ==========================================================================
+   FINAL RESULTS CALCULATION & REPORT GENERATION
+   ========================================================================== */
+function finalizeExamination() {
+  APP_STATE.examSubmitted = true;
+
+  // Practical marks (0..80)
+  const gndMarks = APP_STATE.connections.GND ? 20 : 0;
+  const redMarks = APP_STATE.connections.RED ? 20 : 0;
+  const yelMarks = APP_STATE.connections.YELLOW ? 20 : 0;
+  const grnMarks = APP_STATE.connections.GREEN ? 20 : 0;
+  const practicalTotal = gndMarks + redMarks + yelMarks + grnMarks;
+
+  // Objective marks (0..20)
+  let correctCount = 0;
+  let attemptedCount = 0;
+  QUESTIONS.forEach((q, idx) => {
+    const ans = APP_STATE.objectiveAnswers[idx];
+    if (ans !== null) {
+      attemptedCount++;
+      if (ans === q.answer) correctCount++;
+    }
+  });
+
+  const totalScore = practicalTotal + correctCount;
+  const percentage = Math.round((totalScore / 100) * 100);
+
+  // Performance Category
+  let category = "";
+  let feedback = "";
+  if (percentage >= 80) {
+    category = "EXCELLENT ENGINEER!";
+    feedback = "Outstanding work! You mastered both the hardware wiring of the Arduino traffic light and the electronics concepts behind it.";
+  } else if (percentage >= 70) {
+    category = "VERY GOOD!";
+    feedback = "Very strong performance! You understand Arduino traffic light circuits well. Review any missed items to reach 100%.";
+  } else if (percentage >= 60) {
+    category = "GOOD WORK!";
+    feedback = "Good effort! You have a solid foundation in Arduino wiring. Practise checking every terminal connection carefully.";
+  } else if (percentage >= 50) {
+    category = "KEEP PRACTISING!";
+    feedback = "You are making progress! Spend more time tracing GND, R, Y, and G connections on the Arduino Uno.";
+  } else {
+    category = "MORE PRACTICE NEEDED!";
+    feedback = "Keep trying, Young Engineer! Review the reference photograph and practise connecting each wire to its matching terminal.";
+  }
+
+  // Populate Report Fields
+  document.getElementById("rep-name").textContent = APP_STATE.student.name || "Student";
+  document.getElementById("rep-class").textContent = APP_STATE.student.grade || "—";
+  document.getElementById("rep-school").textContent = APP_STATE.student.school || "WISEROBOTICS";
+  document.getElementById("rep-date").textContent = APP_STATE.student.date || "—";
+
+  document.getElementById("rep-total").textContent = totalScore;
+  document.getElementById("rep-percent").textContent = `${percentage}%`;
+  document.getElementById("rep-category").textContent = category;
+  document.getElementById("rep-feedback").textContent = feedback;
+
+  document.getElementById("rep-p-gnd").textContent = `${gndMarks} / 20`;
+  document.getElementById("rep-p-red").textContent = `${redMarks} / 20`;
+  document.getElementById("rep-p-yellow").textContent = `${yelMarks} / 20`;
+  document.getElementById("rep-p-green").textContent = `${grnMarks} / 20`;
+  document.getElementById("rep-p-sub").textContent = `${practicalTotal} / 80`;
+
+  document.getElementById("rep-q-attempted").textContent = `${attemptedCount} / 20`;
+  document.getElementById("rep-q-correct").textContent = `${correctCount} / 20`;
+  document.getElementById("rep-q-wrong").textContent = `${20 - correctCount}`;
+  document.getElementById("rep-q-sub").textContent = `${correctCount} / 20`;
+
+  buildAnswerReviewList();
+  goToPage(7);
+}
+
+function buildAnswerReviewList() {
+  const list = document.getElementById("review-list");
+  const letters = ["A", "B", "C"];
+  let html = "";
+
+  QUESTIONS.forEach((q, i) => {
+    const userAns = APP_STATE.objectiveAnswers[i];
+    const isCorrect = userAns === q.answer;
+    const userText = userAns !== null ? `${letters[userAns]}. ${q.options[userAns]}` : "No answer selected";
+    const correctText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+    html += `
+      <div class="review-item ${isCorrect ? 'correct' : 'wrong'}">
+        <div style="font-weight:800; margin-bottom:4px;">${q.q}</div>
+        <div style="font-size:0.9rem;">
+          Your Answer: <strong style="color:${isCorrect ? 'var(--success)' : 'var(--danger)'};">${userText}</strong>
+          ${!isCorrect ? `<br>Correct Answer: <strong style="color:var(--success);">${correctText}</strong>` : ' ✓'}
+        </div>
+      </div>
+    `;
+  });
+
+  list.innerHTML = html;
+}
+
+function toggleAnswerReview() {
+  const sec = document.getElementById("review-section");
+  sec.classList.toggle("visible");
+  if (sec.classList.contains("visible")) {
+    sec.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+function confirmRestart() {
+  openModal(
+    "Restart Examination",
+    "This will clear all current answers, component placements, and scores so a new student can take the examination. Continue?",
+    () => {
+      closeModal();
+      restartFullExamination();
+    }
+  );
+}
+
+function restartFullExamination() {
+  resetWorkspace();
+  APP_STATE.objectiveAnswers = new Array(20).fill(null);
+  APP_STATE.currentQuestionIndex = 0;
+  APP_STATE.examSubmitted = false;
+  document.getElementById("review-section").classList.remove("visible");
+  document.getElementById("stu-name").value = "";
+  document.getElementById("stu-class").value = "";
+  document.getElementById("stu-school").value = "";
+  goToPage(1);
+}
+
+/* ==========================================================================
+   MODAL HELPERS
+   ========================================================================== */
+function openModal(title, message, onConfirm) {
+  document.getElementById("modal-title").textContent = title;
+  document.getElementById("modal-message").textContent = message;
+  const btn = document.getElementById("modal-confirm-btn");
+  btn.onclick = onConfirm;
+  document.getElementById("confirm-modal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("confirm-modal").classList.remove("open");
+}
+
+/* ==========================================================================
+   PURE OFFLINE CLIENT-SIDE PDF GENERATOR (NO EXTERNAL LIBRARIES REQUIRED)
+   Generates a crisp, multi-section, print-ready A4 PDF file directly in JS
+   and triggers automatic download + preview when "DOWNLOAD / PRINT PDF REPORT"
+   is clicked.
+   ========================================================================== */
+
+function pdfEscape(str) {
+  return String(str || "")
+    .replace(/[^\x20-\x7E]/g, (ch) => {
+      if (ch === "→") return "->";
+      if (ch === "✓") return "[OK]";
+      if (ch === "✗") return "[X]";
+      if (ch === "•") return "-";
+      if (ch === "—") return "-";
+      return " ";
+    })
+    .replace(/\\/g, "\\\\")
+    .replace(/\(/g, "\\(")
+    .replace(/\)/g, "\\)");
+}
+
+function wrapTextLines(text, maxChars) {
+  const words = String(text || "").split(/\s+/);
+  const lines = [];
+  let current = "";
+  words.forEach(w => {
+    if (!current) {
+      current = w;
+    } else if ((current + " " + w).length <= maxChars) {
+      current += " " + w;
+    } else {
+      lines.push(current);
+      current = w;
+    }
+  });
+  if (current) lines.push(current);
+  return lines;
+}
+
+function buildOfficialPDFBytes(data) {
+  // A4 dimensions in points: 595.28 x 841.89
+  const W = 595.28;
+  const H = 841.89;
+  const margin = 40;
+  const contentW = W - margin * 2;
+
+  const pagesOps = [];
+  let ops = [];
+
+  function setFillRGB(r, g, b) {
+    ops.push(`${(r/255).toFixed(3)} ${(g/255).toFixed(3)} ${(b/255).toFixed(3)} rg`);
+  }
+  function setStrokeRGB(r, g, b) {
+    ops.push(`${(r/255).toFixed(3)} ${(g/255).toFixed(3)} ${(b/255).toFixed(3)} RG`);
+  }
+  function drawRect(x, yTop, w, h, fillRGB, strokeRGB, lineWidth = 1) {
+    const yBottom = H - yTop - h;
+    if (fillRGB) setFillRGB(fillRGB[0], fillRGB[1], fillRGB[2]);
+    if (strokeRGB) {
+      setStrokeRGB(strokeRGB[0], strokeRGB[1], strokeRGB[2]);
+      ops.push(`${lineWidth} w`);
+    }
+    const op = fillRGB && strokeRGB ? "B" : (fillRGB ? "f" : "S");
+    ops.push(`${x.toFixed(2)} ${yBottom.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re ${op}`);
+  }
+  function drawLine(x1, y1Top, x2, y2Top, strokeRGB, lineWidth = 1) {
+    setStrokeRGB(strokeRGB[0], strokeRGB[1], strokeRGB[2]);
+    ops.push(`${lineWidth} w`);
+    ops.push(`${x1.toFixed(2)} ${(H - y1Top).toFixed(2)} m ${x2.toFixed(2)} ${(H - y2Top).toFixed(2)} l S`);
+  }
+  function drawText(text, x, yTop, size, font = "F1", rgb = [26, 35, 50]) {
+    setFillRGB(rgb[0], rgb[1], rgb[2]);
+    ops.push("BT");
+    ops.push(`/${font} ${size} Tf`);
+    ops.push(`${x.toFixed(2)} ${(H - yTop).toFixed(2)} Td`);
+    ops.push(`(${pdfEscape(text)}) Tj`);
+    ops.push("ET");
+  }
+  function drawRightText(text, rightX, yTop, size, font = "F1", rgb = [26, 35, 50]) {
+    // Approximate width for Helvetica/Helvetica-Bold
+    const safe = pdfEscape(text);
+    const avgFactor = font === "F2" ? 0.54 : 0.50;
+    const estWidth = safe.length * size * avgFactor;
+    drawText(safe, rightX - estWidth, yTop, size, font, rgb);
+  }
+
+  // ==================== PAGE 1: OFFICIAL PERFORMANCE REPORT ====================
+  // Outer Certificate Border
+  drawRect(22, 22, W - 44, H - 44, null, [11, 61, 145], 2);
+  drawRect(27, 27, W - 54, H - 54, null, [255, 107, 0], 0.8);
+
+  // Top Header Banner (WISEROBOTICS Navy Blue + Orange Accent Strip)
+  drawRect(28, 28, W - 56, 86, [11, 61, 145], null);
+  drawRect(28, 114, W - 56, 6, [255, 107, 0], null);
+
+  // Logo Emblem Box
+  drawRect(44, 43, 52, 52, [255, 107, 0], [255, 255, 255], 1.5);
+  drawText("WR", 53, 76, 20, "F2", [255, 255, 255]);
+
+  // Institution Title & Motto
+  drawText("WISEROBOTICS", 110, 63, 22, "F2", [255, 255, 255]);
+  drawText("WE LEARN TO EARN  |  ARDUINO & BASIC ELECTRONICS", 110, 81, 9.5, "F2", [255, 209, 166]);
+  drawText("OFFICIAL END-OF-TERM EXAMINATION PERFORMANCE REPORT", 110, 98, 9.5, "F1", [219, 234, 254]);
+
+  // Report ID & Issue Stamp on right
+  const reportId = "WR-" + Math.floor(100000 + Math.random() * 900000);
+  drawRightText("REPORT ID: " + reportId, W - 44, 62, 8.5, "F2", [255, 209, 166]);
+  drawRightText("PROJECT: ARDUINO TRAFFIC LIGHT", W - 44, 78, 8.5, "F1", [255, 255, 255]);
+  drawRightText("TOTAL MARKS: 100", W - 44, 94, 9, "F2", [255, 255, 255]);
+
+  // Section 1: Candidate Information Card
+  let y = 136;
+  drawText("1. STUDENT & EXAMINATION DETAILS", margin, y, 11, "F2", [11, 61, 145]);
+  y += 8;
+  drawRect(margin, y, contentW, 64, [244, 248, 255], [203, 213, 225], 1);
+
+  drawText("STUDENT FULL NAME:", margin + 14, y + 20, 8.5, "F2", [90, 106, 133]);
+  drawText(data.student.name || "Student", margin + 135, y + 20, 10.5, "F2", [26, 35, 50]);
+
+  drawText("CLASS / GRADE:", margin + 14, y + 44, 8.5, "F2", [90, 106, 133]);
+  drawText(data.student.grade || "-", margin + 135, y + 44, 10, "F1", [26, 35, 50]);
+
+  drawText("SCHOOL NAME:", margin + 290, y + 20, 8.5, "F2", [90, 106, 133]);
+  drawText(data.student.school || "WISEROBOTICS", margin + 380, y + 20, 10, "F2", [26, 35, 50]);
+
+  drawText("EXAM DATE:", margin + 290, y + 44, 8.5, "F2", [90, 106, 133]);
+  drawText(data.student.date || "-", margin + 380, y + 44, 10, "F1", [26, 35, 50]);
+
+  // Section 2: Overall Score & Performance Grade Hero Box
+  y += 82;
+  drawText("2. OVERALL PERFORMANCE SUMMARY", margin, y, 11, "F2", [11, 61, 145]);
+  y += 8;
+  drawRect(margin, y, contentW, 96, [7, 40, 99], [11, 61, 145], 1.5);
+
+  // Left Score Box inside Hero
+  drawRect(margin + 14, y + 13, 155, 70, [11, 61, 145], [56, 189, 248], 1);
+  drawText("FINAL SCORE", margin + 28, y + 31, 8.5, "F2", [186, 230, 253]);
+  drawText(`${data.totalScore} / 100`, margin + 28, y + 58, 22, "F2", [255, 209, 166]);
+  drawText(`PERCENTAGE: ${data.percentage}%`, margin + 28, y + 74, 9, "F2", [255, 255, 255]);
+
+  // Right Performance Category & Feedback
+  drawRect(margin + 185, y + 14, 210, 22, [255, 107, 0], null);
+  drawText(data.category, margin + 195, y + 29, 10, "F2", [255, 255, 255]);
+
+  const fbLines = wrapTextLines(data.feedback, 54);
+  fbLines.slice(0, 3).forEach((line, idx) => {
+    drawText(line, margin + 185, y + 52 + idx * 14, 9.2, "F1", [241, 245, 249]);
+  });
+
+  // Visual Score Progress Bar
+  y += 106;
+  drawRect(margin, y, contentW, 12, [226, 232, 240], null);
+  const fillW = Math.max(4, (contentW * Math.min(100, Math.max(0, data.percentage))) / 100);
+  const barColor = data.percentage >= 70 ? [16, 185, 129] : (data.percentage >= 50 ? [245, 158, 11] : [239, 68, 68]);
+  drawRect(margin, y, fillW, 12, barColor, null);
+
+  // Section 3: Part 1 Practical Assembly Breakdown (80 Marks)
+  y += 28;
+  drawText("3. PART 1: PRACTICAL CIRCUIT ASSEMBLY BREAKDOWN (80 MARKS)", margin, y, 11, "F2", [11, 61, 145]);
+  y += 8;
+
+  // Table Header
+  drawRect(margin, y, contentW, 24, [11, 61, 145], null);
+  drawText("ELECTRICAL CONNECTION", margin + 12, y + 16, 9, "F2", [255, 255, 255]);
+  drawText("TERMINAL MAPPING", margin + 225, y + 16, 9, "F2", [255, 255, 255]);
+  drawText("STATUS", margin + 375, y + 16, 9, "F2", [255, 255, 255]);
+  drawRightText("MARKS", margin + contentW - 12, y + 16, 9, "F2", [255, 255, 255]);
+
+  const practicalRows = [
+    { name: "1. Ground Reference Line", map: "Arduino GND -> Traffic Light GND", ok: data.connections.GND, marks: data.gndMarks },
+    { name: "2. Red LED Control Line", map: "Arduino RED -> Traffic Light R", ok: data.connections.RED, marks: data.redMarks },
+    { name: "3. Yellow LED Control Line", map: "Arduino YELLOW -> Traffic Light Y", ok: data.connections.YELLOW, marks: data.yelMarks },
+    { name: "4. Green LED Control Line", map: "Arduino GREEN -> Traffic Light G", ok: data.connections.GREEN, marks: data.grnMarks }
+  ];
+
+  y += 24;
+  practicalRows.forEach((row, idx) => {
+    const bg = idx % 2 === 0 ? [255, 255, 255] : [248, 250, 252];
+    drawRect(margin, y, contentW, 24, bg, [226, 232, 240], 0.6);
+    drawText(row.name, margin + 12, y + 16, 9, "F2", [26, 35, 50]);
+    drawText(row.map, margin + 225, y + 16, 8.8, "F1", [71, 85, 105]);
+    drawText(row.ok ? "VERIFIED [OK]" : "INCOMPLETE [X]", margin + 375, y + 16, 8.8, "F2", row.ok ? [16, 185, 129] : [239, 68, 68]);
+    drawRightText(`${row.marks} / 20`, margin + contentW - 12, y + 16, 9, "F2", [26, 35, 50]);
+    y += 24;
+  });
+
+  // Practical Subtotal Row
+  drawRect(margin, y, contentW, 26, [235, 242, 255], [11, 61, 145], 0.8);
+  drawText("PART 1 PRACTICAL SUBTOTAL", margin + 12, y + 17, 9.5, "F2", [11, 61, 145]);
+  drawText(data.practicalTotal === 80 ? "Traffic Light Simulation: PASSED (STOP / GET READY / GO)" : "Traffic Light Simulation: NOT COMPLETED", margin + 205, y + 17, 8.2, "F1", [71, 85, 105]);
+  drawRightText(`${data.practicalTotal} / 80`, margin + contentW - 12, y + 17, 10, "F2", [11, 61, 145]);
+
+  // Section 4: Part 2 Objective Theory Breakdown (20 Marks)
+  y += 40;
+  drawText("4. PART 2: OBJECTIVE ELECTRONICS & ARDUINO TEST (20 MARKS)", margin, y, 11, "F2", [11, 61, 145]);
+  y += 8;
+
+  drawRect(margin, y, contentW, 24, [255, 107, 0], null);
+  drawText("ASSESSMENT METRIC", margin + 12, y + 16, 9, "F2", [255, 255, 255]);
+  drawRightText("RESULT", margin + contentW - 12, y + 16, 9, "F2", [255, 255, 255]);
+
+  const objRows = [
+    { label: "Total Multiple-Choice Questions", val: "20 Questions (1 Mark Each)" },
+    { label: "Questions Attempted by Student", val: `${data.attemptedCount} / 20` },
+    { label: "Correct Answers Scored", val: `${data.correctCount} / 20` },
+    { label: "Incorrect or Unanswered Questions", val: `${20 - data.correctCount}` }
+  ];
+
+  y += 24;
+  objRows.forEach((row, idx) => {
+    const bg = idx % 2 === 0 ? [255, 255, 255] : [255, 247, 237];
+    drawRect(margin, y, contentW, 22, bg, [226, 232, 240], 0.6);
+    drawText(row.label, margin + 12, y + 15, 9, "F1", [26, 35, 50]);
+    drawRightText(row.val, margin + contentW - 12, y + 15, 9, "F2", [26, 35, 50]);
+    y += 22;
+  });
+
+  drawRect(margin, y, contentW, 26, [255, 241, 230], [255, 107, 0], 0.8);
+  drawText("PART 2 OBJECTIVE SUBTOTAL", margin + 12, y + 17, 9.5, "F2", [217, 87, 0]);
+  drawRightText(`${data.correctCount} / 20`, margin + contentW - 12, y + 17, 10, "F2", [217, 87, 0]);
+
+  // Section 5: Grading Scale & Official Sign-Off
+  y += 40;
+  drawText("5. WISEROBOTICS GRADING SCALE & INSTRUCTOR CERTIFICATION", margin, y, 10, "F2", [11, 61, 145]);
+  y += 8;
+  drawRect(margin, y, contentW, 34, [248, 250, 252], [203, 213, 225], 0.8);
+  drawText("80-100%: EXCELLENT ENGINEER!   |   70-79%: VERY GOOD!   |   60-69%: GOOD WORK!", margin + 12, y + 14, 8.2, "F2", [71, 85, 105]);
+  drawText("50-59%: KEEP PRACTISING!   |   Below 50%: MORE PRACTICE NEEDED!", margin + 12, y + 27, 8.2, "F1", [100, 116, 139]);
+
+  // Signature Lines at bottom of Page 1
+  const sigY = H - 68;
+  drawLine(margin + 10, sigY, margin + 190, sigY, [100, 116, 139], 1);
+  drawText("Robotics Instructor Signature", margin + 35, sigY + 13, 8.5, "F2", [71, 85, 105]);
+
+  drawLine(W - margin - 190, sigY, W - margin - 10, sigY, [100, 116, 139], 1);
+  drawText("WISEROBOTICS Official Stamp & Date", W - margin - 178, sigY + 13, 8.5, "F2", [71, 85, 105]);
+
+  drawText("WISEROBOTICS - WE LEARN TO EARN  |  Page 1 of 2 (Summary Report)", margin, H - 34, 8, "F1", [148, 163, 184]);
+
+  pagesOps.push(ops.join("\n"));
+
+  // ==================== PAGE 2: DETAILED OBJECTIVE ANSWER SHEET ====================
+  ops = [];
+  drawRect(22, 22, W - 44, H - 44, null, [11, 61, 145], 1.5);
+  drawRect(28, 28, W - 56, 52, [11, 61, 145], null);
+  drawRect(28, 80, W - 56, 4, [255, 107, 0], null);
+
+  drawText("WISEROBOTICS — DETAILED OBJECTIVE ANSWER RECORD", 42, 54, 14, "F2", [255, 255, 255]);
+  drawText(`Student: ${data.student.name || "Student"}  |  Class: ${data.student.grade || "-"}  |  Objective Score: ${data.correctCount} / 20`, 42, 70, 9, "F1", [255, 209, 166]);
+
+  let qY = 98;
+  const letters = ["A", "B", "C"];
+  QUESTIONS.forEach((q, idx) => {
+    const userAns = APP_STATE.objectiveAnswers[idx];
+    const isCorrect = userAns === q.answer;
+    const userStr = userAns !== null ? `${letters[userAns]}. ${q.options[userAns]}` : "No answer";
+    const corrStr = `${letters[q.answer]}. ${q.options[q.answer]}`;
+
+    const rowH = 34;
+    const bg = isCorrect ? [236, 253, 245] : [254, 242, 242];
+    const border = isCorrect ? [167, 243, 208] : [254, 202, 202];
+    drawRect(margin, qY, contentW, rowH, bg, border, 0.6);
+
+    // Question title (truncated safely if long)
+    const qShort = q.q.length > 78 ? q.q.slice(0, 75) + "..." : q.q;
+    drawText(qShort, margin + 8, qY + 13, 8.4, "F2", [26, 35, 50]);
+
+    const ansLine = isCorrect
+      ? `Your Answer: ${userStr}   [CORRECT +1 Mark]`
+      : `Your Answer: ${userStr}   |   Correct Answer: ${corrStr}   [0 Marks]`;
+    drawText(ansLine, margin + 16, qY + 27, 8, "F1", isCorrect ? [6, 95, 70] : [153, 27, 27]);
+
+    qY += rowH + 2;
+  });
+
+  drawText("WISEROBOTICS - WE LEARN TO EARN  |  Page 2 of 2 (Objective Questions Audit)", margin, H - 34, 8, "F1", [148, 163, 184]);
+  pagesOps.push(ops.join("\n"));
+
+  // ==================== ASSEMBLE VALID PDF 1.4 BINARY ====================
+  // Objects:
+  // 1: Catalog
+  // 2: Pages
+  // 3: Font Helvetica (F1)
+  // 4: Font Helvetica-Bold (F2)
+  // 5: Page 1
+  // 6: Content Stream 1
+  // 7: Page 2
+  // 8: Content Stream 2
+  const objects = [];
+  objects[1] = "<< /Type /Catalog /Pages 2 0 R >>";
+  objects[2] = "<< /Type /Pages /Kids [5 0 R 7 0 R] /Count 2 >>";
+  objects[3] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>";
+  objects[4] = "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>";
+
+  const stream1 = pagesOps[0];
+  const stream2 = pagesOps[1];
+
+  objects[5] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>`;
+  objects[6] = `<< /Length ${stream1.length} >>\nstream\n${stream1}\nendstream`;
+  objects[7] = `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${W} ${H}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 8 0 R >>`;
+  objects[8] = `<< /Length ${stream2.length} >>\nstream\n${stream2}\nendstream`;
+
+  let pdf = "%PDF-1.4\n";
+  const offsets = [0];
+
+  for (let i = 1; i <= 8; i++) {
+    offsets[i] = pdf.length;
+    pdf += `${i} 0 obj\n${objects[i]}\nendobj\n`;
+  }
+
+  const xrefStart = pdf.length;
+  pdf += "xref\n0 9\n";
+  pdf += "0000000000 65535 f \n";
+  for (let i = 1; i <= 8; i++) {
+    pdf += String(offsets[i]).padStart(10, "0") + " 00000 n \n";
+  }
+
+  pdf += `trailer\n<< /Size 9 /Root 1 0 R >>\nstartxref\n${xrefStart}\n%%EOF`;
+
+  // Convert ASCII string to Uint8Array
+  const bytes = new Uint8Array(pdf.length);
+  for (let i = 0; i < pdf.length; i++) {
+    bytes[i] = pdf.charCodeAt(i) & 0xff;
+  }
+  return bytes;
+}
+
+function generateAndDownloadPDF() {
+  const gndMarks = APP_STATE.connections.GND ? 20 : 0;
+  const redMarks = APP_STATE.connections.RED ? 20 : 0;
+  const yelMarks = APP_STATE.connections.YELLOW ? 20 : 0;
+  const grnMarks = APP_STATE.connections.GREEN ? 20 : 0;
+  const practicalTotal = gndMarks + redMarks + yelMarks + grnMarks;
+
+  let correctCount = 0;
+  let attemptedCount = 0;
+  QUESTIONS.forEach((q, idx) => {
+    const ans = APP_STATE.objectiveAnswers[idx];
+    if (ans !== null) {
+      attemptedCount++;
+      if (ans === q.answer) correctCount++;
+    }
+  });
+
+  const totalScore = practicalTotal + correctCount;
+  const percentage = Math.round((totalScore / 100) * 100);
+
+  let category = "";
+  let feedback = "";
+  if (percentage >= 80) {
+    category = "EXCELLENT ENGINEER!";
+    feedback = "Outstanding work! You mastered both the hardware wiring of the Arduino traffic light and the electronics concepts behind it.";
+  } else if (percentage >= 70) {
+    category = "VERY GOOD!";
+    feedback = "Very strong performance! You understand Arduino traffic light circuits well. Review any missed items to reach 100%.";
+  } else if (percentage >= 60) {
+    category = "GOOD WORK!";
+    feedback = "Good effort! You have a solid foundation in Arduino wiring. Practise checking every terminal connection carefully.";
+  } else if (percentage >= 50) {
+    category = "KEEP PRACTISING!";
+    feedback = "You are making progress! Spend more time tracing GND, R, Y, and G connections on the Arduino Uno.";
+  } else {
+    category = "MORE PRACTICE NEEDED!";
+    feedback = "Keep trying, Young Engineer! Review the reference photograph and practise connecting each wire to its matching terminal.";
+  }
+
+  const pdfBytes = buildOfficialPDFBytes({
+    student: APP_STATE.student,
+    connections: APP_STATE.connections,
+    gndMarks,
+    redMarks,
+    yelMarks,
+    grnMarks,
+    practicalTotal,
+    attemptedCount,
+    correctCount,
+    totalScore,
+    percentage,
+    category,
+    feedback
+  });
+
+  const blob = new Blob([pdfBytes], { type: "application/pdf" });
+  const url = URL.createObjectURL(blob);
+
+  const safeName = (APP_STATE.student.name || "Student").replace(/[^a-zA-Z0-9_-]+/g, "_");
+  const fileName = `WISEROBOTICS_Report_${safeName}.pdf`;
+
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = fileName;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+
+  // Also open the generated PDF in a new tab for immediate viewing/printing if allowed by browser
+  window.open(url, "_blank");
+}
+
+</script>
+</body>
+</html>
